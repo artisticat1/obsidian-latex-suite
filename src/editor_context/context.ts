@@ -41,6 +41,10 @@ const CLOSE_CODEBLOCK_NODE =
 	"HyperMD-codeblock_HyperMD-codeblock-bg_HyperMD-codeblock-end_HyperMD-codeblock-end-bg";
 const CODE_NODE = "inline-code";
 
+const BLOCKQUOTE_NODE = "HyperMD-quote";
+const BLOCKQUOTE_L1_NODE = "HyperMD-quote-1";
+const CALLOUT_NODE = "HyperMD-callout";
+
 export type StackOutput = (
 	| {
 			kind: "command";
@@ -96,6 +100,7 @@ export class Context implements PluginValue {
 			codeBlock: false,
 			code: false,
 			textEnv: false,
+			quote: false,
 			snippetlessEnv: false,
 			all: false,
 		})
@@ -146,6 +151,7 @@ export class Context implements PluginValue {
 			codeBlock: false,
 			code: false,
 			textEnv: false,
+			quote: false,
 			snippetlessEnv: false,
 			all: false,
 		});
@@ -183,6 +189,7 @@ export class Context implements PluginValue {
 
 		this.mode.text = !inCodeBlock && !inMath;
 
+		this.mode.quote = isWithinQuote(state);
 	}
 
 	*getEnvNames(pos: number = this.pos): Generator<StackOutput, void, unknown> {
@@ -557,3 +564,19 @@ const withingCode = (state: EditorState): boolean => {
 	const tree = syntaxTree(state);
 	return tree.resolveInner(pos, -1).name.includes(CODE_NODE);
 };
+
+const isWithinQuote = (state: EditorState): boolean => {
+	const pos = state.selection.main.head;
+	const tree = syntaxTree(state);
+
+	for (
+		let node = tree.resolveInner(pos, 0).parent;
+		node?.name?.includes(BLOCKQUOTE_NODE);
+		node = node.prevSibling
+	) {
+		// only match when the callout is at the top level, otherwise math is rendered by obsidian
+		if (node.name.includes(CALLOUT_NODE) && node.name.includes(BLOCKQUOTE_L1_NODE)) return true;
+	}
+
+	return false;
+}

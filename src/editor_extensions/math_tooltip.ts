@@ -712,7 +712,7 @@ function shouldShowTooltip(state: EditorState, ctx: Context): Bounds | null {
 	if (!ctx.mode.inMath()) return null;
 	const settings = getLatexSuiteConfig(state);
 	const isLivePreview = state.field(editorLivePreviewField);
-	if (ctx.mode.blockMath && isLivePreview && !settings.mathPreviewLivePreviewDisplay) return null;
+	if (ctx.mode.blockMath && (isLivePreview && !ctx.mode.quote) && !settings.mathPreviewLivePreviewDisplay) return null;
 
 	const eqnBounds = ctx.getBounds();
 	if (!eqnBounds) return null;
