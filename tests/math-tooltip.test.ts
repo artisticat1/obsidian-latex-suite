@@ -24,7 +24,7 @@ async function ensureContext(contextId: ContextId<PreviewContext>) {
 	await createContextId(contextId);
 	await evalInObsidian({
 		contextId,
-		callback: async ({ context, app }) => {
+		callback: async ({ context, app, lib: { waitUntil } }) => {
 			context.isVisible = async (element: Element, threshold: number = 0.1) => {
 				return new Promise((resolve) => {
 					new IntersectionObserver(
@@ -38,6 +38,18 @@ async function ensureContext(contextId: ContextId<PreviewContext>) {
 					).observe(element);
 				});
 			};
+			context.isFirstQueryVisible = async (query: () => ReturnType<typeof document.querySelectorAll>, threshold: number) => {
+				let elements = query();
+				if (elements.length === 0) {
+					await waitUntil({
+						predicate: () => {
+							elements = query();
+							return elements.length > 0;
+						}
+					})
+				}
+				return [elements.length, await context.isVisible(elements.item(0), threshold)]
+			}
 			const webContents = await electron.remote.getCurrentWebContents();
 			const debug = webContents.debugger;
 			if (!debug.isAttached()) {
@@ -65,6 +77,7 @@ declare global {
 
 interface PreviewContext extends FileContext {
 	isVisible: (element: Element, threshold?: number) => Promise<boolean>;
+	isFirstQueryVisible: (query: () => ReturnType<typeof document.querySelectorAll>, threshold: number) => Promise<[number, boolean]>
 }
 
 // Obsidian needs to be maximized for the math preview to be fully visible and IntersectionObserver to work properly.
@@ -155,15 +168,14 @@ describe("math preview", () => {
 	it("should show tooltip fully in table", async () => {
 		const result = await evalInObsidian({
 			contextId,
-			callback: async ({ lib: {view, plugin}, context }) => {
+			callback: async ({ lib: {view, plugin, waitUntil}, context }) => {
 				plugin.settings.mathPreviewPositionIsAbove = true;
 				await plugin.saveSettings();
 				plugin.ensureEditorMode("preview");
 				view.setDoc("|$E=mc^2$|$E=mc^2$|\n|---|---|\n|$E=mc^2$|$E=mc^2$|\n", "|$E=".length);
 				await nextFrame();
 				plugin.getActiveEditorView()?.focus();
-				const tooltips = activeDocument.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip");
-				return [tooltips.length, await context.isVisible(tooltips.item(0), 1)]
+				return await context.isFirstQueryVisible(() => activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip"), 1)
 			},
 		});
 		expect(result).toEqual([1, true]);
@@ -211,14 +223,7 @@ describe("math preview", () => {
 				})
 				await nextFrame();
 				app.workspace.activeEditor!.editor!.activeCM!.focus();
-				let tooltips = activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip");
-				await waitUntil({
-					predicate: () => {
-						tooltips = activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip")
-						return tooltips.length > 0
-					}	
-				})
-				return [tooltips.length, await context.isVisible(tooltips.item(0), 1)]
+				return await context.isFirstQueryVisible(() => activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip"), 1)
 			},
 		});
 		expect(result).toEqual([1, true]);
