@@ -106,15 +106,23 @@ export function getFilePathFromState(state: EditorState): string | null {
 export { type Debouncer } from "obsidian";
 
 export function getTargetHTMLElementFromMouseEvent(event: MouseEvent): HTMLElement | null {
-	return event.targetNode?.instanceOf(HTMLElement) ? event.targetNode : null;
+	return event.targetNode && isNodeHtmlElement(event.targetNode) ? event.targetNode : null;
 }
 
+function isNodeElement(node: Node): node is Element {
+	return node.nodeType === node.ELEMENT_NODE
+}
+
+export function isNodeHtmlElement(node: Node): node is HTMLElement {
+	if (isNodeElement(node)) {
+		const win = node.ownerDocument.defaultView;
+		return !!win && node instanceof win.HTMLElement;
+	}
+	return false;
+}
 
 export function getTargetElementFromMouseEvent(event: MouseEvent): Element | null {
-	return event.targetNode?.instanceOf(Element) ? event.targetNode : null;
-}
-export function UIInstanceOf<T extends Element>(element: Element | null, constructor: new (...args: unknown[]) => T): element is T {
-	return element?.instanceOf(constructor) ?? false;
+	return event.targetNode && isNodeElement(event.targetNode) ? event.targetNode : null;
 }
 
 export { debounce, livePreviewState } from "obsidian";
