@@ -10,7 +10,13 @@ env:
   PLUGIN_NAME: obsidian-latex-suite # Change this to match the id of your plugin.
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  lint:
+    uses: ./.github/workflows/lint.yml
+
   build:
+    needs: [lint, test]
     runs-on: ubuntu-latest
     permissions:
         id-token: write
@@ -18,9 +24,12 @@ jobs:
         attestations: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          # Needed for the commit pushing to work
+          fetch-depth: 2
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24
 
@@ -55,3 +64,6 @@ jobs:
             ./manifest.json
             ./styles.css
             ./${{ env.PLUGIN_NAME }}.zip
+      - name: Push commit of tag
+        run: |
+          git push origin $(git rev-list -n 1 ${{ github.ref_name }}):main

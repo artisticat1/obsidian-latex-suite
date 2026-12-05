@@ -1,14 +1,31 @@
 import { ContextId, evalInObsidian, PressKeyParams } from "obsidian-integration-testing";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createContextId } from "./setup";
+import { createContextId, FileContext } from "./setup";
 import { getTemporaryVault } from "obsidian-integration-testing/vitest-global-setup-plugin";
 
+interface UndoUtilContext extends FileContext {
+	undoKey: PressKeyParams;
+	redoKey: PressKeyParams;
+}
+
+async function createUndoUtilContext(contextId: ContextId<UndoUtilContext>) {
+	await evalInObsidian({
+		contextId,
+		callback: ({ context, obsidianModule }) => {
+			context.undoKey = { key: "Z", modifiers: ["Mod"] };
+			context.redoKey = obsidianModule.Platform.isMacOS
+				? { key: "Z", modifiers: ["Mod", "Shift"] }
+				: { key: "Y", modifiers: ["Mod"] };
+		},
+	});	
+}
 
 describe("snippet tabstops", () => {
-	const contextId = new ContextId();
+	const contextId = new ContextId<UndoUtilContext>();
 	getTemporaryVault();
 	beforeAll(async () => {
 		await createContextId(contextId);
+		await createUndoUtilContext(contextId);
 	})
 	beforeEach(async () => {
 		await evalInObsidian({
@@ -138,8 +155,9 @@ describe("snippet tabstops", () => {
 	it("should support undo", async () => {
 		let count = 4;
 		const result = await evalInObsidian({
+			contextId,
 			input: { count },
-			callback: async ({ lib: { view, plugin, pressKey, typeIntoEditor, editor}, count }) => {
+			callback: async ({ lib: { view, plugin, pressKey, typeIntoEditor, editor}, count, context }) => {
 				await plugin.setSnippets([ {trigger: "123", replacement: "$0 hello $1 world $2", options: "tA"} ])
 				await typeIntoEditor({ text: "123", editor })
 				const selections: {main: number, ranges: {anchor: number, head: number}[]}[] = [view.state.selection.toJSON()];
@@ -152,13 +170,8 @@ describe("snippet tabstops", () => {
 				}
 				for (let i = 0; i < count; i++) {	
 					await pressKeyAndStore({key: "Tab" })
-					await pressKeyAndStore({key: "Z", modifiers: ["Ctrl"] })
-					const redoParam: PressKeyParams =
-						process.platform === "win32"
-							? { key: "Y", modifiers: ["Ctrl"] }
-							: { key: "Z", modifiers: ["Ctrl", "Shift"] };
-
-					await pressKeyAndStore(redoParam);
+					await pressKeyAndStore(context.undoKey);
+					await pressKeyAndStore(context.redoKey);
 				}
 				await pressKeyAndStore({key: "Tab" })
 				await pressKeyAndStore({key: "Tab" })
@@ -180,7 +193,8 @@ describe("snippet tabstops", () => {
 
 	it("should support undo while in a snippet and keeping the other tabstops active", async () => {
 		const result = await evalInObsidian({
-			callback: async ({ lib: { view, plugin, pressKey } }) => {
+			contextId,
+			callback: async ({ lib: { view, plugin, pressKey }, context }) => {
 				await plugin.setSnippets([ {trigger: "123", replacement: "$0 hello $1 world $2", options: "tA"} ])
 				const selections: {main: number, ranges: {anchor: number, head: number}[]}[] = [view.state.selection.toJSON()];
 				const docs: string[] = [view.state.doc.toString()]
@@ -196,16 +210,12 @@ describe("snippet tabstops", () => {
 						await sleep(0);
 					}
 				}
-				const redoParam: PressKeyParams =
-					process.platform === "win32"
-						? { key: "Y", modifiers: ["Ctrl"] }
-						: { key: "Z", modifiers: ["Ctrl", "Shift"] };
 				await typeIntoEditorM("123")
 				await pressKeyAndStore({ key: "Tab" });
 				await typeIntoEditorM("abc 123")
 				await pressKeyAndStore({ key: "Tab" });
-				await pressKeyAndStore({ key: "Z", modifiers: ["Ctrl"] });
-				await pressKeyAndStore(redoParam);
+				await pressKeyAndStore(context.undoKey);
+				await pressKeyAndStore(context.redoKey);
 				for (let i = 0; i < 3; i++) {
 					await pressKeyAndStore({ key: "Tab" });
 				}

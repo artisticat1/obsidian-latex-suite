@@ -5,10 +5,11 @@ function execInherit(command: string) {
 	execSync(command, {stdio: "inherit"})
 }
 
-const tagOutput = execSync("git tag --sort=-version:refname ").toString().trim();
-const tags = tagOutput.split("\n").filter(tag => /^\d+\.\d+\.\d+$/.test(tag));
-const latestTag = tags[0];
-execInherit("git push")
 const upstream = process.env.GITHUB_UPSTREAM_REPO ?? "upstream"
-execInherit(`git push ${upstream} ${latestTag}`)
+const targetVersion = process.env.npm_package_version;
+if (!targetVersion) {
+	throw new Error("npm_package_version is not set");
+}
+execInherit(`git push ${upstream} HEAD~1:main`)
+execInherit(`git push ${upstream} ${targetVersion}`)
 
