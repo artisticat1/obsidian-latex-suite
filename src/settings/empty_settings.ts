@@ -33,6 +33,7 @@ export const EMPTY_SETTINGS: LatexSuitePluginSettings = {
 	autofractionEnabled: false,
 	autofractionSymbol: "",
 	autofractionBreakingChars: "",
+	autofractionSpaceSymbols: "",
 	matrixShortcutsEnabled: false,
 	taboutEnabled: false,
 	taboutExitEquationOnlyOnEOL: false,
