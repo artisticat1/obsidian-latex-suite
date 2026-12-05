@@ -27,7 +27,6 @@ export const runAutoFraction = (view: EditorView): boolean => {
 
 
 const greek = "alpha|beta|gamma|Gamma|delta|Delta|epsilon|varepsilon|zeta|eta|theta|Theta|iota|kappa|lambda|Lambda|mu|nu|omicron|xi|Xi|pi|Pi|rho|sigma|Sigma|tau|upsilon|Upsilon|varphi|phi|Phi|chi|psi|Psi|omega|Omega";
-const regex = new RegExp("(" + greek + ") ([^ ])", "g");
 
 export const runAutoFractionCursor = (view: EditorView, ctx: Context, range: SelectionRange):boolean => {
 
@@ -62,7 +61,8 @@ export const runAutoFractionCursor = (view: EditorView, ctx: Context, range: Sel
 
 		// Also, allow spaces after greek letters
 		// By replacing spaces after greek letters with a dummy character (#)
-		regex.lastIndex = 0;
+		const macros = settings.autofractionSpaceSymbols.join("|")
+		const regex = new RegExp("(" + greek + "|" + macros + ") ([^ ])", "g");
 		curLine = curLine.replace(regex, "$1#$2");
 
 

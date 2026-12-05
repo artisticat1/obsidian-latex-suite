@@ -92,6 +92,10 @@
 		"breaking-characters": {
 			"name": "Breaking characters",
 			"desc": "A list of characters that denote the start/end of a fraction. e.g. if <code>+</code> is included in the list, <code>a+b/c</code> will expand to <code>a+\\frac{b}{c}</code>. If <code>+</code> is not in the list, it will expand to <code>\\frac{a+b}{c}</code>."
+		},
+		"space-symbols": {
+			"name": "Space symbols",
+			"desc": "A list of macros delimited by , that denote a space can exist after the macro, e.g. if <code>cdot</code> is included, then <code>a\\cdot b/</code> expands to <code>\\frac{a \\cdot b}{}</code>"
 		}
 	},
 	"matrix-shortcuts": {

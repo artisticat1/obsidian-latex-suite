@@ -389,6 +389,17 @@ export class LatexSuiteSettingTab extends PluginSettingTab {
 
 					await this.plugin.saveSettings();
 				}));
+		new Setting(containerEl)
+			.setName(t("auto-fraction.space-symbols.name"))
+			.setDesc(this.renderHtml(t("auto-fraction.space-symbols.desc")))
+			.addText(text => text
+				.setPlaceholder(DEFAULT_SETTINGS.autofractionSpaceSymbols)
+				.setValue(this.plugin.settings.autofractionSpaceSymbols)
+				.onChange(async (value) => {
+					this.plugin.settings.autofractionSpaceSymbols = value;
+
+					await this.plugin.saveSettings();
+				}));
 	}
 
 	private displayMatrixShortcutsSettings() {

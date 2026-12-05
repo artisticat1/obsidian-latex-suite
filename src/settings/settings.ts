@@ -79,6 +79,7 @@ export interface LatexSuiteRawSettings {
 	matrixShortcutsMacroNames: string;
 	taboutClosingSymbols: string;
 	autoEnlargeBracketsTriggers: string;
+	autofractionSpaceSymbols: string;
 	forceMathLanguages: string;
 	forceLatexLanguages: string;
 }
@@ -89,6 +90,7 @@ interface LatexSuiteParsedSettings {
 	matrixShortcutsMacroNames: string[];
 	taboutClosingSymbols: Set<string>;
 	autoEnlargeBracketsTriggers: string[];
+	autofractionSpaceSymbols: string[];
 	forceMathLanguages: string[];
 	forceLatexLanguages: string[]
 }
@@ -206,6 +208,7 @@ export const DEFAULT_SETTINGS: LatexSuitePluginSettings = {
 	taboutClosingSymbols:
 		"), ], \\rbrack, \\}, \\rbrace, \\rangle, \\rvert, \\rVert, \\rfloor, \\rceil, \\urcorner, }",
 	autoEnlargeBracketsTriggers: "sum, int, frac, prod, bigcup, bigcap",
+	autofractionSpaceSymbols: "cdot",
 	forceMathLanguages: "math",
 	forceLatexLanguages: "latex",
 	snippetDebug: "off",
@@ -336,6 +339,7 @@ export function processLatexSuiteSettings(
 			strToArray(settings.taboutClosingSymbols),
 		),
 		// Add backslash to triggers that are LaTeX commands
+		autofractionSpaceSymbols: strToArray(settings.autofractionSpaceSymbols),
 		autoEnlargeBracketsTriggers: strToArray(
 			settings.autoEnlargeBracketsTriggers,
 		).map((trigger) =>

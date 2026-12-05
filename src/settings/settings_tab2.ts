@@ -59,6 +59,7 @@ type AutofractionSettingDefinition = Definition<
 	| "autofractionSymbol"
 	| "autofractionBreakingChars"
 	| "autofractionExcludedEnvs"
+	| "autofractionSpaceSymbols"
 >
 
 type MatrixShortcutsSettingDefinition = Definition<
@@ -513,6 +514,11 @@ export class LatexSuiteSettingsTab2 extends SettingTab {
 					type: "text",
 					defaultValue: DEFAULT_SETTINGS.autofractionBreakingChars
 				}
+			},
+			{
+				name: t("auto-fraction.space-symbols.name"),
+				desc: this.renderHtml(t("auto-fraction.space-symbols.desc")),
+				control: getTextControl("autofractionSpaceSymbols")
 			}
 		]
 
