@@ -6,6 +6,19 @@ on:
     branches: ["main"]
   # Allow triggering the workflow manually
   workflow_dispatch: 
+    inputs:
+      exclude_macos:
+        type: boolean
+        default: true
+        description: Whether to exclude this macOS when testing
+      exclude_windows:
+        type: boolean
+        default: true
+        description: Whether to exclude this windows when testing
+      exclude_linux:
+        type: boolean
+        default: false
+        description: Whether to exclude this linux when testing
 
 permissions: 
     contents: read
@@ -20,6 +33,10 @@ jobs:
           # Enable these if you want to test your plugin on different platforms
           - windows-latest
           - macos-latest
+        exclude:
+          - os: ${{case(( github.event_name == 'workflow_dispatch' && inputs.exclude_linux ), 'ubuntu-latest', '')}}
+          - os: ${{case(( github.event_name == 'workflow_dispatch' && inputs.exclude_windows ) || github.event_name == 'pull_request' , 'windows-latest', '')}}
+          - os: ${{case(( github.event_name == 'workflow_dispatch' && inputs.exclude_macos ) || github.event_name == 'pull_request', 'macos-latest', '')}}
     runs-on: ${{ matrix.os }}
     name: Test ${{ matrix.os }}
     defaults:
