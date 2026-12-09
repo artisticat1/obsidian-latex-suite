@@ -39,6 +39,7 @@ describe("highlight brackets", async () => {
 		["$$\\{\\}$$", "$$<%0\\{%><%0\\}%>$$"],
 		["$$\\lvert\\rvert$$", "$$<%0\\lvert%><%0\\rvert%>$$"],
 		["$$[[]] E[E[X|Y]] [([])]$$", "$$<%0[%><%1[%><%1]%><%0]%> E<%0[%>E<%1[%>X|Y<%1]%><%0]%> <%0[%><%1(%><%2[%><%2]%><%1)%><%0]%>$$"],
+		["$$\\langle  \\rangle$$", "$$<%0\\langle%>  <%0\\rangle%>$$"],
 	])(
 		"should display mismatched brackets",
 		async ([equation, equation_with_tags]) => {
