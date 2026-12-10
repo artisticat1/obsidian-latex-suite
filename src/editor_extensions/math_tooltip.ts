@@ -121,29 +121,17 @@ function getOuterDocument(view: EditorView) {
 	return frame?.ownerDocument ?? win.document
 }
 
-const defaultDoc = window.document;
 class MathTooltipPlugin implements PluginValue {
 	hasFocus: boolean;	
 	prevFocus: boolean;
-	currentDoc: Document;
 	view: EditorView;
 	nextSelection: CMBound | null = null;
-	tooltip: MathTooltip | null = null;
 	constructor(view: EditorView, settings: LatexSuiteCMSettings) {
 		this.prevFocus = view.hasFocus;
 		this.hasFocus = view.hasFocus;
 		this.view = view;
 		if (settings.mathElementsClickable) {
 			this.view.dom.addEventListener("mousedown", this.mousedown);
-		}
-		this.currentDoc = getOuterDocument(view);
-		const docCopy = this.currentDoc;
-		if (defaultDoc !== docCopy) {
-			window.setTimeout(() => {
-				view.dispatch({
-					effects: tooltipCompartment.reconfigure(createTooltipConfig(docCopy)),
-				})
-			})
 		}
 	}
 	mousedown = (event: MouseEvent) => {
@@ -207,9 +195,6 @@ class MathTooltipPlugin implements PluginValue {
 	}
 	
 	update(update: ViewUpdate) {
-		// if (!(update.viewportChanged || update.selectionSet || update.docChanged)) {
-		// 	return;
-		// }
 		const nextSelection = this.nextSelection
 		if (nextSelection && update.selectionSet) {
 			this.nextSelection = null;
@@ -222,15 +207,6 @@ class MathTooltipPlugin implements PluginValue {
 
 		this.prevFocus = this.hasFocus;
 		this.hasFocus = update.view.hasFocus;
-		const doc = activeDocument;
-		if (this.currentDoc !== doc) {
-			this.currentDoc = doc;
-			window.setTimeout(() => {
-				update.view.dispatch({
-					effects: tooltipCompartment.reconfigure(createTooltipConfig(doc)),
-				})
-			})
-		}
 	}
 }
 
@@ -283,7 +259,7 @@ export function handleMathTooltip(update: ViewUpdate) {
 		// we don't dispatch an transaction.
 		if (currTooltips.length > 0) {
 			view.dispatch({
-				effects: [updateTooltipEffect.of([])],
+				effects: [updateTooltipEffect.of([]), tooltipCompartment.reconfigure([])],
 			});
 		}
 		return;
@@ -476,19 +452,24 @@ export function handleMathTooltip(update: ViewUpdate) {
 		// appease ts
 		return;
 	}
+	const currTooltips = update.state.field(cursorTooltipField);
+	const effects: StateEffect<unknown>[] = [
+		updateTooltipEffect.of(
+			[newTooltip].map((t) => ({
+				equation: eqnWithDecorations,
+				bounds: eqnBounds,
+				pos: t.pos,
+				tooltip: t,
+				domObject,
+			})),
+		),
+	];
+	if (currTooltips.length === 0) {
+		effects.push(tooltipCompartment.reconfigure(createTooltipConfig(getOuterDocument(view))));
+	}
 
 	view.dispatch({
-		effects: [
-			updateTooltipEffect.of(
-				[newTooltip].map((t) => ({
-					equation: eqnWithDecorations,
-					bounds: eqnBounds,
-					pos: t.pos,
-					tooltip: t,
-					domObject,
-				})),
-			),
-		],
+		effects
 	});
 }
 
@@ -810,12 +791,14 @@ const createTooltipConfig = (doc: Document) => Prec.lowest(tooltips({
 	},
 	parent: doc.body,
 }));
+// Due to #745, only install the workaround tooltip config
+// for canvas and table when we use it, otherwise remove it.
 const tooltipCompartment = new Compartment();
 
 
 export const createMathTooltipExtension = (settings: LatexSuiteCMSettings) => [
 	cursorTooltipField.extension,
 	cursorTooltipBaseTheme,
-	tooltipCompartment.of(createTooltipConfig(defaultDoc)),
+	tooltipCompartment.of([]),
 	mathTooltipPlugin.of(settings)
 ]
