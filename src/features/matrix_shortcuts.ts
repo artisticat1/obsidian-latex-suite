@@ -78,12 +78,12 @@ const matrixShortcutsRunner = (shortcut: (view: EditorView, bounds: Bounds) => b
 	return shortcut(view, envName);
 }
 
-const priorityTaboutShortcutCallback = (view: EditorView): boolean => {
+const priorityTaboutShortcutCallback = (view: EditorView, bounds: Bounds): boolean => {
 	const ctx = getContextPlugin(view);
 	const currentLine = view.state.doc.lineAt(ctx.pos);
 	const currentLineText = currentLine.text.slice(ctx.pos - currentLine.from);
 	const bracketEnd = taboutByEnclosedBrackets(view, currentLineText);
-	if (bracketEnd !== null) {
+	if (bracketEnd !== null && ctx.pos + bracketEnd <= bounds.inner_end) {
 		setCursor(view, ctx.pos + bracketEnd);
 		return true;
 	}
