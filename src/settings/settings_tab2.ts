@@ -960,45 +960,7 @@ class QuickOverViewSnippetModal extends Modal {
 	}
 	
 	async onOpen(): Promise<void>{
-		await this.renderMarkdown(
-`
-# Quick Syntax Overview ([full docs](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md))
-## Options
-- A : Auto. Expand this snippet as soon as the trigger is typed. If omitted, Tab must be pressed to expand the snippet. (Unreliable on IME keyboards)
-- t : Text mode. Only run snippet outside math
-- m : Math mode. Only run snippet inside math. Shorthand for both M and n
-- M : Block math mode. Only run snippet in \`$$ ... $$\` blocks
-- n : Inline math mode. Only run snippet in \`$ ... $\` blocks
-- r : [Regex](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#regex-snippets). The trigger will be treated as a regular expression
-- v : [Visual](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#visual-snippets). Only run this snippet on a selection. (Trigger must be 1 char.)
-- w : Word boundary. Only run this snippet when the trigger is preceded (and followed by) a word delimiter, such as ., ,, or -.
-- c : Code mode. Only run this snippet inside a \`\`\`...\`\`\` block
-- C : Inline code mode. Only run this snippet inside \`...\` blocks
-- T : Math text mode. Only run in text macros such as \\text{}
-- U : Skip undo. When an automatic snippet expands, pressing undo returns to the state before the trigger key was typed, instead of first removing the snippet and reinserting that key.
-
-Insert tabstops for the cursor to jump to by writing \`$0\`, \`$1\`, etc or \`\${2:placeholder}\` in the replacement
-
-all the options are:
-~~~typescript
-type snippet = {
-  trigger: string | RegExp,
-  replacement: string | BaseNode[] | (replacement, options) => string | false,
-  options: string,
-  priority?: number = 0,
-  description?: string = "no description provided",
-  flags?: string = "",
-  triggerKey?: string = "",
-  language?: string,
-  excludedMacros?: Macro[],
-  excludedEnvironments?: string[],
-  includedMacros?: Macro[],
-  includedPaths?: string[] | string,
-  context?: (options) => boolean | ((options) => boolean)[],
-}
-~~~
-`
-		)
+		await this.renderMarkdown(t("modal.quick-syntax-preview--raw"))
 		this.component.load();
 	}
 	onClose(): void {

@@ -8,7 +8,8 @@ const parser = unified().use(remarkParse)
 const stringify = unified().use(remarkStringify)
 
 
-const path = "src/i18n/locales/en";
+const locale = process.argv[2] ?? "en";
+const path = `src/i18n/locales/${locale}`;
 
 const files = fs.readdirSync(path).filter((file) => file.endsWith(".md"));
 async function main() {
@@ -54,16 +55,20 @@ async function parseNodes(tree: Root, source: string) {
 		if (!previous_heading) {
 			insert_text(result, keys, source, start, start_offset);
 		}
-		start = end_offset;
 
 
 		const children = node.children
 		const textNode = children[0]
+		const text = source.slice(start_offset + node.depth + 1, end_offset).trim()
+		if (!text.startsWith("key: ")) {
+			continue
+		}
+		start = end_offset;
 		if (!textNode || children.length !== 1 || textNode.type !== "text") {
 			throw new Error("Headings must only contain text")
 		}
 		keys.length = node.depth
-		keys.push(textNode.value)
+		keys.push(textNode.value.replace(/^key: /, ""))
 		previous_heading = true
 	}
 	insert_text(result, keys, source, start, source.length)

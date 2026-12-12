@@ -17,9 +17,10 @@
 	  It might be helpful to turn on word wrap in your editor because the JSON strings have to be in one line.
 	- Or if you're more comfortable with Markdown:
 		- Run `npm install` to install the dependencies for the scripts
-		- Run `npx jiti scripts/translations_to_md.ts` to convert all JSON files to Markdown.
-		- Translate the text after the headers. Whitespace at the beginning and end is ignored.
-		- Run `npx jiti scripts/translations_to_json.ts` to convert the Markdown files back into JSON files.
+		- Run `npx jiti scripts/translations_to_md.ts <insert-your-language-code>` to convert all JSON files to Markdown.
+		- Translate the text after the headers beginning with `key: `. Whitespace at the beginning and end is ignored.
+		- Run `npx jiti scripts/translations_to_json.ts <insert-your-language-code>` to convert the Markdown files back into JSON files.
+
 
 - Add `i18next.addResourceBundle("en", "settings", resources.en.settings)` to `src/main.ts`, where you replace "en" with your 2-letter language code, below the line that has `i18next.addResourceBundle("en", "settings", resources.en.settings)`.
 - In `src/i18n/resources.ts` add `import en_settings from "./locales/en/settings.json"` at the top and 
