@@ -1,0 +1,302 @@
+{
+	"snippets": {
+		"heading": "Snippets",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Define si se activan los snippets. Para más información sobre cómo escribir tus snippets mira la <a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#snippets\">documentación</a>."
+		},
+		"snippets": {
+			"name": "Snippets",
+			"desc": "Escribe tus snippets aquí. Recuerda añadir una coma después de cada uno, y escapar todas las barras invertidas con una <code>\\</code> extra. Las líneas que comiencen con <code>//</code> son comentarios y se ignorarán."
+		},
+		"load-from-file": {
+			"name": "Cargar snippets desde un archivo o carpeta",
+			"desc": "Permite cargar snippets desde un archivo dado, o todos los archivos de una carpeta (diferente a la de los ajustes del plugin)."
+		},
+		"file-path": {
+			"name": "Ubicación de los snippets",
+			"desc": "El archivo o carpeta desde donde se cargarán los snippets. En escritorio puedes usar ~/ o una ruta absoluta. Los archivos fuera del baúl o en carpetas ocultas podrían no ser actualizados adecuadamente dependiendo del sistema operativo."
+		}
+	},
+	"conceal": {
+		"heading": "Ocultar comandos",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Hace el código de las ecuaciones más legible escondiendo la sintaxis LaTeX y mostrando un formato mejorado en su lugar.<br>por ejemplo, <code>\\dot{x}^{2} + \\dot{y}^{2}</code> se verá como <code>ẋ² + ẏ²</code> y <code>\\sqrt{ 1-\\beta^{2} }</code> se verá como <code>√(1-β²)</code><br>El código LaTeX se revelará debajo del cursor.<br><br>Está deshabilitado por defecto para no confundir a los nuevos usuarios. Sin embargo, ¡recomiendo activarlo cuando te sientas cómodo!"
+		},
+		"reveal-delay": {
+			"name": "Retraso de revelado (ms)",
+			"desc": "Tiempo de retraso para revelar el código, en milisegundos, cuando el cursor pasa sobre LaTeX. Por defecto es 0 (LaTeX se revela inmediatamente).<br><br>Puede ser un número positivo, por ejemplo 300, para retrasar el revelado, facilitando el navegar por ecuaciones con las flechas del teclado.<br><br>Debe ser un entero mayor o igual a cero."
+		},
+		"conceal-maps": {
+			"name": "Mapas de ocultamiento",
+			"desc": "Úsalo para añadir o eliminar ocultamientos de símbolos o macros.<br>Por ejemplo, si no te gusta que <code>\\quad</code> se vea como un espacio, o tienes una macro como <code>\\euro</code>, puedes añadir <code>€</code> al mapeo <code>cmd_symbols</code>.<br><br>\nTodo mapeo, excepto <code>operators</code> y <code>function_macros</code>, sigue un esquema como <code>\"euro\": \"€\"</code> para añadir y <code>\"quad\": null</code> para eliminar un mapeo.<br><code>operators</code> usa <code>\"sin\": false</code> para activar o desactivar el ocultamiento de <code>\\sin</code> a <code>sin</code>.<br><br>Solo se soporta JSON, así que no añadas comas finales o comentarios.<br><br>Mira <a href='https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#conceal-maps'>Mapas de ocultamiento (en inglés)</a> para más información."
+		}
+	},
+	"highlight-brackets": {
+		"heading": "Resaltar y colorear delimitadores",
+		"color-brackets": {
+			"name": "Colorear pares de delimitadores",
+			"desc": "Decide si colorear pares de delimitadores correspondientes entre sí."
+		},
+		"highlight-brackets": {
+			"name": "Resaltar delimitador adyacente al cursor",
+			"desc": "Cuando el cursor esté adyacente a un delimitador, se resalta su pareja correspondiente."
+		},
+		"color-math": {
+			"name": "Colorear delimitadores matemáticos",
+			"desc": "Decide si colorear delimitadores (parejos o no) con base en el parser LaTeX de este plugin. Es más fiel a la vista de lectura que el parser de resaltado de sintaxis del editor."
+		}
+	},
+	"math-preview": {
+		"heading": "Vista previa flotante",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Cuando editas una ecuación, se muestra una vista flotante de la ecuación renderizada.<br><br>Aparecerá en todas las ecuaciones en línea, así como las de bloque (para el modo de código fuente)."
+		},
+		"position": {
+			"name": "Posición",
+			"desc": "Dónde se muestra la vista flotante respecto a la posición del código de la ecuación.",
+			"options": {
+				"above": "Encima",
+				"below": "Debajo"
+			}
+		},
+		"cursor-symbol": {
+			"name": "Símbolo del cursor",
+			"desc": "Símbolo a usar como cursor dentro de la vista flotante, como por ejemplo {{cursor}}. Déjalo en blanco para desactivarlo."
+		},
+		"highlight-brackets": {
+			"name": "Resaltar delimitadores en la vista previa",
+			"desc": "Resalta el área entre el par de delimitadores más cercano al cursor en la vista flotante."
+		},
+		"display-live-preview": {
+			"name": "Mostrar en modo Vista previa",
+			"desc": "Define si se muestra la vista flotante en el modo Vista previa (Live Preview). El cursor y el resaltado de delimitadores solo aparecen en esta vista flotante y no en la de Obsidian."
+		}
+	},
+	"auto-fraction": {
+		"heading": "Fracciones automáticas",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Define si se activan las fracciones automáticas."
+		},
+		"fraction-symbol": {
+			"name": "Símbolo de fracción",
+			"desc": "El símbolo de fracción a usar como reemplazo. Por ejemplo, <code>\\frac</code>, <code>\\dfrac</code> o <code>\\tfrac</code>."
+		},
+		"excluded-environments": {
+			"name": "Entornos excluidos",
+			"desc": "Una lista de los entornos en los que las fracciones automáticas no aplican. Por ejemplo, para desactivar las fracciones automáticas dentro de un exponente como <code>e^{...}</code>, usa <code>[\"^{\", \"}\"]</code>."
+		},
+		"breaking-characters": {
+			"name": "Caracteres de corte",
+			"desc": "Una lista de caracteres que denota el inicio/final de una fracción. Por ejemplo, si <code>+</code> está en la lista, <code>a+b/c</code> se expande a <code>a+\\frac{b}{c}</code>. Si no, se expande a <code>\\frac{a+b}{c}</code>."
+		}
+	},
+	"matrix-shortcuts": {
+		"heading": "Atajos de matrices",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Decide si los atajos de matrices están activados."
+		},
+		"environments": {
+			"name": "Entornos",
+			"desc": "Una lista de los entornos, separados por comas, donde los atajos de matrices están activos."
+		},
+		"macros": {
+			"name": "Macros",
+			"desc": "Una lista de las macros, separadas por comas, donde los atajos de matrices están activos."
+		}
+	},
+	"tabout": {
+		"heading": "Salir con Tab",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Define si está activo el salir con Tab."
+		},
+		"closing-brackets": {
+			"name": "Delimitadores de cierre",
+			"desc": "Una lista de los delimitadores de cierre para salir, separados por comas."
+		},
+		"exit-EOL": {
+			"name": "Salir de la ecuación solo desde el final",
+			"desc": "Cuando está activo, Tab te saca de la ecuación solo cuando el cursor está al final de la misma."
+		}
+	},
+	"auto-enlarge": {
+		"heading": "Ampliar delimitadores automáticamente",
+		"enabled": {
+			"name": "Activar",
+			"desc": "Define si los delimitadores se amplían automáticamente cuando contienen, por ejemplo, una suma, fracción o integral."
+		},
+		"triggers": {
+			"name": "Activadores",
+			"desc": "Una lista de símbolos, separados por comas, que activarán la ampliación automática de delimitadores."
+		},
+		"space": {
+			"name": "Añadir espacios",
+			"desc": "Decide si añadir un espacio después de <code>\\left(</code> y antes de <code>\\right)</code>."
+		}
+	},
+	"advanced-snippets": {
+		"heading": "Snippets avanzados",
+		"variables": {
+			"name": "Variables de snippets",
+			"desc": "Asigna variables a los snippets, que se usan como atajos para escribirlos."
+		},
+		"load-variables-from-file": {
+			"name": "Cargar variables de snippets desde archivo o carpeta",
+			"desc": "Permite cargar variables de snippets desde un archivo dado, o todos los archivos de una carpeta (diferente a la de los ajustes del plugin)."
+		},
+		"variables-file-path": {
+			"name": "Ubicación de las variables de snippets",
+			"desc": "El archivo o carpeta desde donde se cargarán los snippets. En escritorio puedes usar ~/ o una ruta absoluta. Los archivos fuera del baúl o en carpetas ocultas podrían no ser actualizados adecuadamente dependiendo del sistema operativo."
+		},
+		"word-delimiters": {
+			"name": "Delimitadores de palabra",
+			"desc": "Símbolos que serán usados como delimitadores de palabras, para usar con la opción <code>w</code> de los snippets."
+		},
+		"trailing-whitespace": {
+			"name": "Remover espacios finales de snippets en ecuaciones en línea",
+			"desc": "Elimina los espacios finales cuando se expande un snippet al final de una ecuación en línea."
+		},
+		"auto-delete$": {
+			"name": "Eliminar $ de cierre cuando borras dentro de una ecuación vacía",
+			"desc": "Decide si también eliminar el $ de cierre cuando borras el $ de apertura dentro de una ecuación en línea vacía."
+		},
+		"suppress-IME": {
+			"name": "Desactivar snippets cuando un IME está activo",
+			"desc": "Suprime la expansión de snippets cuando un IME (editor de métodos de entrada) está activo."
+		},
+		"suppress-IME-warning": {
+			"name": "Suprimir advertencias por IME",
+			"desc": "Decide si mostrar una advertencia al arrancar cuando <code>$t(settings:advanced-snippets.suppress-IME.name)</code> está activado. Desactiva este ajuste si eres consciente de las limitaciones de un IME. Actualmente solo los teclados de toque/deslizamiento para iOS y Android, como GBoard, tienen soporte para IME. Mira <a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#IME-keyboards\">aquí</a> para más información."
+		},
+		"code-languages": {
+			"name": "Lenguajes a interpretar como ecuaciones",
+			"desc": "Lenguajes para bloques de código, separados por comas, que deberían interpretar el bloque completo como una ecuación."
+		},
+		"snippet-debug-mode": {
+			"name": "Modo de depuración",
+			"desc": "Establece el volumen de información que se obtiene sobre la expansión de snippets. Configúralo en <code>info</code> o <code>verbose</code> para identificar qué snippet es expandido. El modo verboso imprimirá más información hacia la consola en modo depuración.",
+			"options": {
+				"off": "Desactivado",
+				"info": "Info",
+				"verbose": "Verboso"
+			}
+		},
+		"text-macros": {
+			"name": "Macros de texto",
+			"desc": "Una lista de macros que deberían ser tratadas como texto. <ul><li>Las macros \"text\" serán tratadas como el modo texto en LaTeX, y por consiguiente, los snippets con la opción <code>T</code> serán expandidos.</li><li>Las macros \"restricted\" serán tratadas como macros <code>\\begin</code> y <code>\\end</code>. Entonces solo se expandirán cuando la opción <code>includedMacros</code> esté activa para incluir dichas macros.</li></ul><br>Usan el mismo formato que <code>includedMacros</code> en los snippets, más información <a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#macro-scopes\">aquí</a>.<br><br>Solo se soporta JSON, así que no añadas comas finales o comentarios."
+		},
+		"snippetless-macros": {
+			"name": "Macros sin snippets",
+			"desc": "Una lista de macros donde los snippets no deberían ser expandidos excepto los que incluyan la opción `includedMacros`."
+		}
+	},
+	"vim": {
+		"enabled": {
+			"name": "Atajos de teclado de Vim",
+			"desc": "Activa o desactiva los atajos de teclado de Vim. Debes activar Vim para Obsidian también."
+		},
+		"select-mode": {
+			"name": "Vim: Cambio del modo visual al modo de selección",
+			"desc": "Elige la tecla que cambia del modo visual al modo de selección. El mapeo de teclas debe ser de Vim y no puede contener espacios. Déjalo vacío para desactivar esta opción. (modo selección = atajos del modo inserción)"
+		},
+		"visual-mode": {
+			"name": "Vim: Cambio del modo de selección al modo visual",
+			"desc": "Elige la tecla que cambia el modo de selección al modo visual. El mapeo de teclas debe ser de Vim y no puede contener espacios. Por ejemplo <code>&lt;C-g&gt;&lt;C-A-i&gt;</code> = <code>Ctrl-g + Ctrl-Alt-i</code>. Por favor, prueba primero el atajo de teclado de Vim con otro comando como w antes de reportar un error. Algunos atajos como Shift no funcionan por causa del plugin original de Vim. Déjalo vacío para desactivar esta opción. (modo selección = atajos del modo inserción)"
+		},
+		"matrix-enter": {
+			"name": "Vim: Salto de línea en matrices",
+			"desc": "Elige la tecla para insertar una línea debajo mientras se añade un <code>\\\\</code> al final de la línea actual en un entorno de matriz. Déjalo vacío para desactivar esta opción."
+		}
+	},
+	"keymap": {
+		"desc": "Elige qué tecla desencadena cada acción. Debe seguir la sintaxis Codemirror 6 de mapeo de teclas, como por ejemplo <code>Ctrl-k Ctrl-a</code>. Para más información mira <a href=\"https://codemirror.net/6/docs/ref/#keymap\">mapeo de teclas Codemirror</a>.<br><br>Algunos atajos de teclado pueden no funcionar debido a conflictos con Obsidian u otros plugins.<br><br>Las acciones se expanden en el orden en el que se listan. Los atajos personalizados en snippets tienen la misma prioridad que <code>$t(settings:keymap.snippet)</code>.",
+		"heading": {
+			"name": "Atajos de teclado",
+			"desc": "Atajos de teclado de Codemirror 6 para snippets y salir con Tab."
+		},
+		"snippet": "Expandir snippets manuales",
+		"next-tabstop": "Siguiente parada de tabulación",
+		"prev-tabstop": "Anterior parada de tabulación",
+		"tabout": "Salir con Tab",
+		"reverse-tabout": "Revertir salida con Tab",
+		"matrix-newline": "Matriz: insertar nueva línea y \"\\\\\"",
+		"matrix-cell": "Matriz: insertar \" & \"",
+		"matrix-exit": "Matriz: pasar a la siguiente línea",
+		"auto-fraction": "Expandir fracción"
+	},
+	"experimental": {
+		"heading": {
+			"name": "Opciones experimental",
+			"desc": "Opciones que siguen en desarrollo y pueden necesitar comentarios de los usuarios. Su retrocompatibilidad puede romperse o estos ajustes pueden ser sobrescritas"
+		},
+		"snippet-recursion": {
+			"name": "Recursión de snippets",
+			"desc": "Cantidad de veces que pueden ejecutarse snippets en secuencia. Ponlo en cero para desactivar la recursión.<br><br><a href=\"https://github.com/artisticat1/obsidian-latex-suite/pull/536\">PR relacionada/feedback</a>",
+			"invalid-notice": "La recursión de snippets debe ser un entero no negativo."
+		},
+		"excalidraw-enabled": {
+			"name": "Activar Excalidraw",
+			"desc": "Activa la integración con Excalidraw."
+		},
+		"log-level": {
+			"name": "Nivel de registro",
+			"desc": "Define el nivel de información de depuración a registrar. Ponlo en <code>$t(settings:experimental.log-level.options.vverbose)</code> cuando quieras reportar errores.",
+			"options": {
+				"off": "Desactivado",
+				"info": "Info",
+				"verbose": "Verboso",
+				"vverbose": "VVerboso"
+			}
+		},
+		"conceal-log-level": {
+			"name": "Nivel de registro de ocultamiento",
+			"desc": "Ajuste temporal para el issue <a href=\"https://github.com/artisticat1/obsidian-latex-suite/issues/549\">#549</a>.",
+			"options": {
+				"off": "Desactivado",
+				"verbose": "Verboso"
+			}
+		},
+		"snippet-IME-version": {
+			"name": "Versión de snippets para IME",
+			"desc": "Decide si expandir automáticamente un snippet cuando se presiona una tecla después de que la composición de un IME es completada. Esto puede resolver algunos problemas con teclados IME/chino."
+		},
+		"math-elements-clickable": {
+			"name": "Ecuaciones clicables",
+			"desc": "Decide si los elementos de las ecuaciones se hacen clicables, de tal forma que hacer clic moverá el cursor a la parte aproximada de la ecuación en el código fuente correspondiente. Esto es una aproximación sujeta a las limitaciones de Obsidian y MathJax. Si haces clic en un elemento de Obsidian en lugar de la vista flotante, habrá un retrado o parpadeo, además, es posible que el cursor puede no moverse o ir a la posición incorrecta si MathJax no da la suficiente información. Por ejemplo, macros como <code>\\implies</code> que se expanden hacia <code>\\;\\LongRightArrow\\;</code> no funcionarán."
+		}
+	},
+	"tooltips": {
+		"reset-to-defaults": "Restablecer {{variable}} a su valor predeterminado",
+		"trash": "Borrar {{variable}}",
+		"snippet-bug": "Reporta un error en GitHub",
+		"snippet-info": "Abre la vista rápida de snippets",
+		"snippet-help": "Pide ayuda en las discusiones de GitHub"
+	},
+	"editor-types": {
+		"snippets": "snippets",
+		"snippetVariables": "variables de snippet",
+		"concealMaps": "mapas de ocultamiento",
+		"textMacros": "macros de texto"
+	},
+	"confirmation": {
+		"delete-custom": "¿Estás seguro? Esto borrará cualquier elemento personalizado de {{variable}} que hayas escrito.",
+		"cancel": "Cancelar"
+	},
+	"ime-warning": "{{name}}: este plugin es compatible con tu teclado tu IME, pero <code>$t(advanced-snippets.heading) > $t(advanced-snippets.suppress-IME.name)</code> está activado en este momento. Quizá quieras desactivarlo en los ajustes del plugin para activar todos los snippets automáticos. Ten en cuenta que puede causar expansiones inesperadas de snippets mientras usas tu IME. Para desactivar esta advertencia, activa <code>$t(advanced-snippets.suppress-IME-warning.name)</code>.",
+	"legacy-editor-warning": "{{name}}: Este plugin no soporta el editor antiguo. Cambia a modo de vista previa para usar este plugin.",
+	"file-watch": {
+		"parse-variable-failed": "Error al analizar el archivo de variable {{file}}: {{error}}",
+		"parse-snippet-failed": "Error al analizar el archivo de snippets {{file}}: {{error}}"
+	},
+	"switch-to-english": "Cambiar a inglés",
+	"switch-to-default-language": "Cambiar al idioma predeterminado",
+	"translation": {
+		"name": "Traducciones",
+		"desc": "Las traducciones dependen de las contribuciones de los usuarios. Si ves algún problema o quieres añadir tu propia traducción, por favor, sube una Pull Request a <a href=\"https://github.com/artisticat1/obsidian-latex-suite/pulls\">GitHub</a>. Mira <a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/CONTRIBUTING.md\">CONTRIBUTING.md</a> para más información sobre cómo contribuir con traducciones."
+	}
+}
