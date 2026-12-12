@@ -196,7 +196,7 @@
 		},
 		"snippetless-macros": {
 			"name": "Snippetless macros",
-			"desc": "A list of macros where no snippets should be expanded except for snippets with `includedMacros` option."
+			"desc": "A list of macros where no snippets should be expanded except for snippets with <code>includedMacros</code> option."
 		}
 	},
 	"vim": {
@@ -206,7 +206,7 @@
 		},
 		"select-mode": {
 			"name": "Vim: Switch from visual mode to select mode",
-			"desc": "Maps the key to switch from visual mode to select mode.Keymap must be vim keymap and can't contain any spaces. Use empty string to disable this feature. (select mode=insert keybindings)"
+			"desc": "Maps the key to switch from visual mode to select mode. Keymap must be vim keymap and can't contain any spaces. Use empty string to disable this feature. (select mode=insert keybindings)"
 		},
 		"visual-mode": {
 			"name": "Vim: Switch from select mode to visual mode",
@@ -218,11 +218,11 @@
 		}
 	},
 	"keymap": {
-		"desc": "What key to press to trigger the action. Should follow codemirror 6 keymap syntax such as <code>Ctrl-k Ctrl-a</code> For more info see <a href=\"https://codemirror.net/6/docs/ref/#keymap\">codemirror keymap</a><br><br>Note that some keymaps may not work due to conflicts with obsidian or other plugins.<br><br>The actions are expanded in the order that they are listed. Custom keymaps in snippets are on the same priority as <code>$t(settings:keymap.snippet)</code>.",
 		"heading": {
 			"name": "Keymap",
 			"desc": "codemirror 6 keymaps for snippets and tabout."
 		},
+		"desc": "What key to press to trigger the action. Should follow codemirror 6 keymap syntax such as <code>Ctrl-k Ctrl-a</code> For more info see <a href=\"https://codemirror.net/6/docs/ref/#keymap\">codemirror keymap</a><br><br>Note that some keymaps may not work due to conflicts with obsidian or other plugins.<br><br>The actions are expanded in the order that they are listed. Custom keymaps in snippets are on the same priority as <code>$t(settings:keymap.snippet)</code>.",
 		"snippet": "Expand manual snippets",
 		"next-tabstop": "Next tabstop",
 		"prev-tabstop": "Previous tabstop",
