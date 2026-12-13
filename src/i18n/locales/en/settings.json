@@ -95,7 +95,7 @@
 		},
 		"space-symbols": {
 			"name": "Space symbols",
-			"desc": "A list of macros delimited by , that denote a space can exist after the macro, e.g. if <code>cdot</code> is included, then <code>a\\cdot b/</code> expands to <code>\\frac{a \\cdot b}{}</code>"
+			"desc": "A list of macros where auto-fraction ignores a space after them as a breaking character, separated by commas. For example if <code>cdot</code> is included, then <code>a\\cdot b/</code> expands to <code>\\frac{a \\cdot b}{}</code>"
 		}
 	},
 	"matrix-shortcuts": {
