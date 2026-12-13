@@ -40,7 +40,8 @@ function getParentDocumentCoords(view: EditorView, pos: number, above: boolean, 
 			const cursorCoords = view.coordsAtPos(view.state.selection.main.head) ?? coords;
 			const bodyRect = activeDocument.body.getBoundingClientRect();
 			const domHeight = dom.scrollHeight;
-			const newBottom = Math.min(cursorCoords.bottom - lineHeight, bodyRect.top + domHeight);
+			// keep the tooltip as close to the cursor but not further than 6 lines or above the equation
+			const newBottom = Math.clamp(cursorCoords.bottom - lineHeight, copyCoords.top,  bodyRect.top + domHeight);
 			copyCoords.bottom = newBottom;
 			copyCoords.top = newBottom;
 		}
