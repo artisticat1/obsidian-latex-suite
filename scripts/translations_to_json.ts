@@ -17,7 +17,7 @@ async function main() {
 		const filePath = `${path}/${file}`;
 		const data = fs.readFileSync(filePath, "utf-8");
 		const parsedData = await parseData(data)
-		const outputFilePath = `src/i18n/locales/en/${file.replace(".md", ".json")}`;
+		const outputFilePath = `${path}/${file.replace(".md", ".json")}`;
 		fs.writeFileSync(outputFilePath, parsedData);
 	}
 }
@@ -30,7 +30,7 @@ async function parseData(data: string): Promise<string> {
 type TranslationValue = string | RecursiveRecord;
 
 interface RecursiveRecord {
-    [key: string]: TranslationValue;
+	[key: string]: TranslationValue;
 }
 
 async function parseNodes(tree: Root, source: string) {
@@ -72,7 +72,7 @@ async function parseNodes(tree: Root, source: string) {
 		previous_heading = true
 	}
 	insert_text(result, keys, source, start, source.length)
-	return JSON.stringify(result["root"], null, 4).replaceAll(/^((?: {4})+)/gm, (match) => "\t".repeat(match.length/4)) + "\n"
+	return JSON.stringify(result["root"], null, 4).replaceAll(/^((?: {4})+)/gm, (match) => "\t".repeat(match.length / 4)) + "\n"
 }
 
 main()
