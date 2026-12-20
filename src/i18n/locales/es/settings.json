@@ -15,7 +15,7 @@
 		},
 		"file-path": {
 			"name": "Ubicación de los snippets",
-			"desc": "El archivo o carpeta desde donde se cargarán los snippets. En escritorio puedes usar ~/ o una ruta absoluta. Los archivos fuera de la bóveda o en carpetas ocultas podrían no detectar sus cambios adecuadamente según el sistema operativo."
+			"desc": "El archivo o carpeta desde donde se cargarán los snippets. En escritorio puedes usar <code>~/</code> o una ruta absoluta. Los archivos fuera de la bóveda o en carpetas ocultas podrían no detectar sus cambios adecuadamente según el sistema operativo."
 		}
 	},
 	"conceal": {
@@ -155,7 +155,7 @@
 		},
 		"variables-file-path": {
 			"name": "Ubicación de las variables de snippets",
-			"desc": "El archivo o carpeta desde donde se cargarán las variables de snippets. En escritorio puedes usar ~/ o una ruta absoluta. Los archivos fuera de la bóveda o en carpetas ocultas podrían no detectar sus cambios adecuadamente según el sistema operativo."
+			"desc": "El archivo o carpeta desde donde se cargarán las variables de snippets. En escritorio puedes usar <code>~/</code> o una ruta absoluta. Los archivos fuera de la bóveda o en carpetas ocultas podrían no detectar sus cambios adecuadamente según el sistema operativo."
 		},
 		"word-delimiters": {
 			"name": "Delimitadores de palabra",
