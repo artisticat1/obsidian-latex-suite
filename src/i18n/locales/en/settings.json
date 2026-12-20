@@ -15,7 +15,7 @@
 		},
 		"file-path": {
 			"name": "Snippets file or folder location",
-			"desc": "The file or folder to load snippets from. On desktop you can use ~/ or an absolute path. Files outside your vault or in hidden folders may not be watched for changes depending on your OS."
+			"desc": "The file or folder to load snippets from. On desktop you can use <code>~/</code> or an absolute path. Files outside your vault or in hidden folders may not be watched for changes depending on your OS."
 		}
 	},
 	"conceal": {
@@ -71,8 +71,8 @@
 			"desc": "Whether to highlight the area within the nearest pair of brackets around the cursor in the popup preview."
 		},
 		"display-live-preview": {
-			"name": "Display live preview",
-			"desc": "Whether to display the tooltip in live preview mode. The cursor and bracket highlighting will only be shown in this preview and not in obsidian's preview"
+			"name": "Preview block math in live preview",
+			"desc": "Whether to display the popup preview in live preview mode in block math. The cursor and bracket highlighting will only be shown in this preview and not in obsidian's preview"
 		}
 	},
 	"auto-fraction": {
@@ -155,7 +155,7 @@
 		},
 		"variables-file-path": {
 			"name": "Snippet variables file or folder location",
-			"desc": "The file or folder to load snippet variables from. On desktop you can use ~/ or an absolute path. Files outside your vault or in hidden folders may not be watched for changes depending on your os."
+			"desc": "The file or folder to load snippet variables from. On desktop you can use <code>~/</code> or an absolute path. Files outside your vault or in hidden folders may not be watched for changes depending on your os."
 		},
 		"word-delimiters": {
 			"name": "Word delimiters",
@@ -179,7 +179,7 @@
 		},
 		"code-languages": {
 			"name": "Code languages to interpret as math mode",
-			"desc": "Codeblock languages where the whole code block should be treated like a math block separated by commas."
+			"desc": "A list of codeblock languages where the whole code block should be treated like a math block, separated by commas."
 		},
 		"snippet-debug-mode": {
 			"name": "Snippet debug mode",
