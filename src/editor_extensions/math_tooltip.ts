@@ -77,7 +77,7 @@ function getParentDocumentCoords(view: EditorView, pos: number, above: boolean, 
 			left,
 			top: below_top,
 			bottom: below_top,
-		}	
+		}
 	}
 }
 
@@ -92,10 +92,10 @@ export const cursorTooltipField = StateField.define<readonly MathTooltip[]>({
 		return tooltips;
 	},
 
-	provide: (f) => showTooltip.computeN([f], (state) => state.field(f).map(t=> t.tooltip)),
+	provide: (f) => showTooltip.computeN([f], (state) => state.field(f).map(t => t.tooltip)),
 });
-	
-const findMatchingBrackets = (text: string, cursorPos: number, openBracket: string, closeBracket: string): {left: number, right: number} => {
+
+const findMatchingBrackets = (text: string, cursorPos: number, openBracket: string, closeBracket: string): { left: number, right: number } => {
 	const aux = (text: string, start: number, openBracket: string, closeBracket: string, direction: -1 | 1): number => {
 		let depth = 0;
 		for (let i = start; i >= 0 && i < text.length; i += direction) {
@@ -122,7 +122,7 @@ function getOuterDocument(view: EditorView) {
 }
 
 class MathTooltipPlugin implements PluginValue {
-	hasFocus: boolean;	
+	hasFocus: boolean;
 	prevFocus: boolean;
 	view: EditorView;
 	nextSelection: CMBound | null = null;
@@ -143,7 +143,7 @@ class MathTooltipPlugin implements PluginValue {
 		// use false as display math at the end of document
 		// with no newline at the end in live preview
 		// doesn't generate coords otherwise
-		const posAtCoords = view.posAtCoords({x: event.clientX, y: event.clientY}, false);
+		const posAtCoords = view.posAtCoords({ x: event.clientX, y: event.clientY }, false);
 		const boundPlugin = getMathBoundsPlugin(view);
 		let eqnBounds;
 		for (const bound of boundPlugin.mathBounds) {
@@ -164,9 +164,9 @@ class MathTooltipPlugin implements PluginValue {
 		const inner_end = eqnBounds.inner_end + offset;
 		const inner_start = eqnBounds.inner_start - offset;
 		const eqnWithDecorations = state.sliceDoc(inner_start, inner_end);
-		const pos = clickCallback({target: eventTarget, event}, eqnWithDecorations, eqn);
+		const pos = clickCallback({ target: eventTarget, event }, eqnWithDecorations, eqn);
 		if (pos && !(pos + inner_start <= eqnBounds.inner_start || pos + inner_start >= eqnBounds.inner_end)) {
-			this.nextSelection = {from: pos + inner_start, to: pos + inner_start};
+			this.nextSelection = { from: pos + inner_start, to: pos + inner_start };
 		} else {
 			// get the innermost closest element to the clicked element
 			const innerElements = eventTarget.querySelectorAll("mjx-mi, mjx-mo, mjx-mn, mjx-mtext, mjx-sup, mjx-row")
@@ -176,31 +176,31 @@ class MathTooltipPlugin implements PluginValue {
 				const rect = el.getBoundingClientRect();
 				const dx = Math.max(rect.left - event.clientX, rect.right - event.clientX);
 				const dy = Math.max(rect.top - event.clientY, rect.bottom - event.clientY);
-				const distance = Math.sqrt(dx * dx + dy*dy)
+				const distance = Math.sqrt(dx * dx + dy * dy)
 				if (distance < minDistance) {
 					minDistance = distance;
 					minEl = el;
 				}
 			})
 			if (!minEl) return null;
-			const pos = clickCallback({target: minEl, event}, eqnWithDecorations, eqn);
+			const pos = clickCallback({ target: minEl, event }, eqnWithDecorations, eqn);
 			if (pos && !(pos + inner_start <= eqnBounds.inner_start || pos + inner_start >= eqnBounds.inner_end)) {
-				this.nextSelection = {from: pos + inner_start, to: pos + inner_start};
+				this.nextSelection = { from: pos + inner_start, to: pos + inner_start };
 			}
 		}
 	}
-	
+
 	destroy(): void {
 		this.view.dom.removeEventListener("mousedown", this.mousedown);
 	}
-	
+
 	update(update: ViewUpdate) {
 		const nextSelection = this.nextSelection
 		if (nextSelection && update.selectionSet) {
 			this.nextSelection = null;
 			window.setTimeout(() => {
 				update.view.dispatch({
-					selection: {anchor: nextSelection.from, head: nextSelection.to},
+					selection: { anchor: nextSelection.from, head: nextSelection.to },
 				})
 			}, 0);
 		}
@@ -242,11 +242,11 @@ const mathTooltipPlugin = ViewPlugin.fromClass(MathTooltipPlugin, {
 // update the tooltip by dispatching an updateTooltipEffect
 export function handleMathTooltip(update: ViewUpdate) {
 	const view = update.view;
-	const {prevFocus, hasFocus} = view.plugin(mathTooltipPlugin)!;
+	const { prevFocus, hasFocus } = view.plugin(mathTooltipPlugin)!;
 	const shouldUpdate = update.docChanged || update.selectionSet || (hasFocus !== prevFocus)
 	if (!shouldUpdate) return;
 	const settings = getLatexSuiteConfig(update.state);
-	
+
 	// We don't need to update the tooltip every time the cursor moves. 
 	// Only update when we leaf or enter a LaTeX block. High impact.
 	const ctx = getContextPlugin(view);
@@ -362,7 +362,7 @@ export function handleMathTooltip(update: ViewUpdate) {
 	const isEqnMultiline = isBoundMultiline(view, eqnBounds);
 
 	const above = settings.mathPreviewPositionIsAbove;
-	const domObject: { dom: HTMLElement | null } = { dom: null };	
+	const domObject: { dom: HTMLElement | null } = { dom: null };
 	const create: Tooltip["create"] = (view) => {
 		const dom = createElement("div")
 		domObject.dom = dom;
@@ -380,7 +380,7 @@ export function handleMathTooltip(update: ViewUpdate) {
 				}
 			}
 		}
-		let mount: ReturnType<Tooltip["create"]>["mount"] = () => {};
+		let mount: ReturnType<Tooltip["create"]>["mount"] = () => { };
 		let renderedEqn: HTMLElement;
 		try {
 			renderedEqn = renderMath(eqnWithDecorations, ctx.mode.inDisplayMath());
@@ -394,7 +394,7 @@ export function handleMathTooltip(update: ViewUpdate) {
 					if (!cursor?.isConnected) return;
 					const cRect = cursor.getBoundingClientRect();
 					const rRect = renderedEqn.getBoundingClientRect();
-					if (cRect.top > rRect.top  && cRect.bottom < rRect.bottom) return;
+					if (cRect.top > rRect.top && cRect.bottom < rRect.bottom) return;
 					const top =
 						cRect.top - rRect.top - renderedEqn.clientHeight / 2;
 					renderedEqn.scrollTop = top;
@@ -501,11 +501,19 @@ function clickCallback(
 			parentEl && eqn.contains(parentEl);
 			parentEl = parentEl.parentElement
 		) {
-			if (parentEl !== el) {
-				const dataLatex = parentEl.getAttribute("data-latex");
-				if (dataLatex) {
-					const indexOf = stringIndexOfOccurrence(
-						dataLatex,
+			let dataLatex: string | null
+			if (parentEl !== el && (dataLatex = parentEl.getAttribute("data-latex"))?.trim() && parentEl.tagName !== "mjx-mrow") {
+				while (true) {
+					const counts: {pos: number, length: number}[] = []
+					let count = 0;
+					const eqn = dataLatex.replaceAll(/\\class{[A-Za-z-]+}\{\}|\\begin{[A-Za-z]+}/g, (match: string, pos: number) => {
+						if (identifier.includes(match)) return match;
+						counts.push({pos: pos - count, length: match.length + count})
+						count += match.length
+						return ""
+					})
+					let indexOf = stringIndexOfOccurrence(
+						eqn,
 						identifier,
 						occurrence,
 					);
@@ -517,15 +525,28 @@ function clickCallback(
 								occurrence,
 								eqnWithDecorations,
 								dataLatex,
+								eqn,
 							},
 						);
-					} else {
-						identifier = dataLatex.slice(
-							0,
-							indexOf + identifier.length,
-						);
-						occurrence = 1;
-					}
+						break;
+					} 
+					const filteredCount = counts.filter(obj => obj.pos < (indexOf as number))
+					indexOf += filteredCount[filteredCount.length - 1]?.length ?? 0;
+					// const newIdentifier = dataLatex.slice(0, indexOf + identifier.length);
+					// const match = newIdentifier.match(/\\([A-Za-z]+)(\{[^}]+)?$/);
+					// if (match && dataLatex.startsWith("\\begin", match.index)) {
+					// 	const pattern = /\\begin\{[A-Za-z]+\}/
+					// 	pattern.lastIndex = match.index!;
+					// 	const add = dataLatex.match(pattern)![0].split(identifier).length - 1
+					// 	occurrence += add;
+					// 	continue
+					// }
+					identifier = dataLatex.slice(
+						0,
+						indexOf + identifier.length,
+					);
+					occurrence = 1;
+					break;
 				}
 			}
 			for (
@@ -535,14 +556,26 @@ function clickCallback(
 			) {
 				const dataLatex = getContainingLatexData(prevSibling);
 				if (!dataLatex) continue;
+				// if (!dataLatex || dataLatex.trim().length === 0) continue;
 				occurrence += dataLatex.split(identifier).length - 1;
 			}
 		}
-		const index = stringIndexOfOccurrence(
-			eqnWithDecorations,
-			identifier,
-			occurrence,
-		);
+		let index: number | null = null
+		while (true) {
+			index = stringIndexOfOccurrence(
+				eqnWithDecorations,
+				identifier,
+				occurrence,
+			);
+			if (index === null) break;
+			const eqn = eqnWithDecorations.slice(0, index + 1)
+			const match = eqn.match(/\\[a-z]+|\\begin\{[a-zA-z]+\}$/)
+			if (match && "\\begin".startsWith(match[0])) {
+				occurrence++
+				continue
+			}
+			break;
+		}
 		if (index === null) {
 			console.error("Could not find identifier in eqnWithDecorations", {
 				identifier,
@@ -553,7 +586,7 @@ function clickCallback(
 		}
 		const side =
 			clientX <
-			el.getBoundingClientRect().left +
+				el.getBoundingClientRect().left +
 				el.getBoundingClientRect().width / 2
 				&& firstIdentifier === minEl.textContent
 				? "left"
@@ -567,7 +600,7 @@ function clickCallback(
 	return null;
 }
 
-function getLatexElement(element: Element): {element: Element, text: string} | null {
+function getLatexElement(element: Element): { element: Element, text: string } | null {
 	const dataLatex = element.getAttribute("data-latex");
 	if (dataLatex) {
 		return { element, text: dataLatex };
@@ -591,7 +624,7 @@ function getLatexElement(element: Element): {element: Element, text: string} | n
 				occurrence += text.split(textContent).length - 1;
 			}
 			const to = stringIndexOfOccurrence(parentDataLatex, textContent, occurrence) ?? parentDataLatex.length
-			return {element, text: parentDataLatex.slice(0,  to + textContent.length)};
+			return { element, text: parentDataLatex.slice(0, to + textContent.length) };
 		} else {
 			break;
 		}
@@ -600,10 +633,10 @@ function getLatexElement(element: Element): {element: Element, text: string} | n
 	const closestLatex = element.closest("[data-latex]");
 	if (closestLatex) {
 		const closestDataLatex = closestLatex.getAttribute("data-latex")!;
-		return {element: closestLatex, text: closestDataLatex};
+		return { element: closestLatex, text: closestDataLatex };
 	}
 	return null;
-		
+
 }
 
 function getContainingLatexData(element: Element): string | null {
@@ -621,13 +654,13 @@ function getContainingLatexData(element: Element): string | null {
 	return dataLatexs.length > 0 ? dataLatexs.join("") : null;
 }
 
-function getMinDistanceElement(target: Element, event: {clientX: number, clientY: number}, defaultElement: Element=target): Element | null {
-	const {clientX, clientY} = event;
+function getMinDistanceElement(target: Element, event: { clientX: number, clientY: number }, defaultElement: Element = target): Element | null {
+	const { clientX, clientY } = event;
 	const innerElements = target.querySelectorAll<HTMLElement>(":not(:has(*))")
-	let minDistance = dist(defaultElement, {clientX, clientY})
+	let minDistance = dist(defaultElement, { clientX, clientY })
 	let minEl: Element | null = defaultElement;
 	for (const el of innerElements.values()) {
-		const distance = dist(el, {clientX, clientY});
+		const distance = dist(el, { clientX, clientY });
 		if (distance < minDistance) {
 			minDistance = distance;
 			minEl = el;
@@ -636,11 +669,11 @@ function getMinDistanceElement(target: Element, event: {clientX: number, clientY
 	return minEl;
 }
 
-function dist(el: Element, event: {clientX: number, clientY: number}) {
+function dist(el: Element, event: { clientX: number, clientY: number }) {
 	const rect = el.getBoundingClientRect();
 	const dx = Math.max(rect.left - event.clientX, rect.right - event.clientX);
 	const dy = Math.max(rect.top - event.clientY, rect.bottom - event.clientY);
-	const distance = Math.sqrt(dx * dx + dy*dy)
+	const distance = Math.sqrt(dx * dx + dy * dy)
 	return distance;
 }
 
@@ -659,15 +692,26 @@ function createClickCallback(renderedEqn: HTMLElement, eqnWithDecorations: strin
 		minEl.addClass(HIGHLIGHT_CLASS);
 		minEl.addEventListener("mouseleave", removeHighlight, { once: true });
 	});
+	let skip = false;
 	renderedEqn.addEventListener("mouseleave", removeHighlight);
-	renderedEqn.addEventListener("mousedown", (event) => {
+	function mousedown(event: MouseEvent) {
+		skip = true;
 		const eventTarget = getTargetElementFromMouseEvent(event);
 		if (!eventTarget) return;
-		const pos = clickCallback({event, target: eventTarget}, eqnWithDecorations, renderedEqn);
+		const pos = clickCallback({ event, target: eventTarget }, eqnWithDecorations, renderedEqn);
 		if (pos !== null) {
 			event.preventDefault();
 			setPos(pos)
 		}
+	}
+	renderedEqn.addEventListener("mousedown", mousedown);
+	renderedEqn.addEventListener("pointerdown", mousedown)
+	renderedEqn.addEventListener("click", (event) => {
+		if (skip) {
+			skip = false;
+			return
+		}
+		return mousedown(event)
 	});
 }
 
@@ -746,7 +790,7 @@ export const cursorTooltipBaseTheme = EditorView.baseTheme({
 		"& mjx-container": {
 			padding: "2px !important",
 		},
-		
+
 		// CM6 puts the top of the tooltip higher than what's viewable (negative top value),
 		// so to compensate for this, we align the content to the bottom of the tooltip container,
 		// and limit the height.

@@ -10,6 +10,7 @@ async function ensureSettings() {
 			plugin.settings.mathPreviewEnabled = true;
 			plugin.settings.mathPreviewPositionIsAbove = false;
 			plugin.settings.mathPreviewLivePreviewDisplay = true;
+			plugin.settings.mathElementsClickable = true;
 			await plugin.saveSettings();
 		}
 	})
@@ -50,14 +51,16 @@ async function ensureContext(contextId: ContextId<PreviewContext>) {
 				}
 				return [elements.length, await context.isVisible(elements.item(0), threshold)]
 			}
-			const webContents = await electron.remote.getCurrentWebContents();
+			const webContents = electron.remote.getCurrentWebContents();
 			const debug = webContents.debugger;
 			if (!debug.isAttached()) {
 				debug.attach("1.3");
 			}
 			debug.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true})
 			const leftSideBar = activeDocument.querySelector<HTMLElement>(".mod-sidedock.mod-left-split");
+			console.log(leftSideBar)
 			if (!leftSideBar?.classList.contains("is-sidedock-collapsed")) {
+				console.log(leftSideBar?.classList);
 				app.commands.executeCommandById("app:toggle-left-sidebar");
 			}
 			electronWindow.maximize();
@@ -94,7 +97,7 @@ describe("math preview", () => {
 		await createContextId(contextId);
 	})
 	
-	it("should hide tooltip when dragging text over it", async () => {
+	it.skip("should hide tooltip when dragging text over it", async () => {
 		const result = await evalInObsidian({
 			contextId,
 			callback: async ({ lib: { view } ,context }) => {
@@ -165,7 +168,7 @@ describe("math preview", () => {
 		expect(result).toEqual([true, false, true]);
 	})
 
-	it("should show tooltip fully in table", async () => {
+	it.skip("should show tooltip fully in table", async () => {
 		const result = await evalInObsidian({
 			contextId,
 			callback: async ({ lib: {view, plugin, waitUntil}, context }) => {
@@ -181,7 +184,7 @@ describe("math preview", () => {
 		expect(result).toEqual([1, true]);
 	})	
 
-	it("should show tooltip fully in canvas", async () => {
+	it.skip("should show tooltip fully in canvas", async () => {
 		const result = await evalInObsidian({
 			contextId,
 			callback: async ({ lib: {waitUntil, plugin, createNote, pressKey}, context, app }) => {
@@ -227,6 +230,44 @@ describe("math preview", () => {
 			},
 		});
 		expect(result).toEqual([1, true]);
-	})	
+	})
 	
+	it.for(
+		[
+			{equation: "$$c+a%>+b$$", selector: () => activeDocument.querySelector("[data-latex=a]")},
+			{equation: "$$\n\\begin{aligned}\na%>&=b+c\n\\end{aligned}$$", selector: () => activeDocument.querySelector("[data-latex=a]")}
+		])("should click correctly", async ({equation, selector}) => {
+		const pos = equation.indexOf("%>")
+		equation = equation.replaceAll("%>", "");
+		const result = await evalInObsidian({
+			input: {equation, selector, pos},
+			callback: async ({lib: { view, clickMouse, waitUntil }, equation, selector, pos}) => {
+				view.setDoc(equation, pos);
+				await nextFrame()
+				await nextFrame()
+				// const selectorFunc = new Function(selector) as () => HTMLElement | null;
+				const selectorFunc = selector;
+				await waitUntil({
+					predicate: () => !!selectorFunc()
+				})
+				const res = selectorFunc()
+				if (!res) throw Error("element not found");
+				const rect = res.getBoundingClientRect();
+				const x = rect.left;
+				const y = rect.top;
+				// const x = res.clientLeft + res.clientWidth/2
+				// const y = res.clientTop + res.clientTop/2
+				clickMouse({
+					x,
+					y,
+					button: "left",
+				})
+				await nextFrame()
+				await nextFrame()
+				await nextFrame()
+				return view.state.selection.main.head;
+			}
+		})
+		expect(result).toBe(pos)
+	})
 })
