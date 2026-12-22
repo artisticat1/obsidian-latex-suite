@@ -508,11 +508,19 @@ function clickCallback(
 			parentEl && eqn.contains(parentEl);
 			parentEl = parentEl.parentElement
 		) {
-			if (parentEl !== el) {
-				const dataLatex = parentEl.getAttribute("data-latex");
-				if (dataLatex) {
-					const indexOf = stringIndexOfOccurrence(
-						dataLatex,
+			let dataLatex: string | null
+			if (parentEl !== el && (dataLatex = parentEl.getAttribute("data-latex"))?.trim() && parentEl.tagName.toUpperCase() !== "MJX-MROW") {
+				while (true) {
+					const counts: {pos: number, length: number}[] = []
+					let count = 0;
+					const eqn = dataLatex.replaceAll(/\\class{[A-Za-z-]+}\{\}|\\begin{[A-Za-z]+}/g, (match: string, pos: number) => {
+						if (identifier.includes(match)) return match;
+						counts.push({pos: pos - count, length: match.length + count})
+						count += match.length
+						return ""
+					})
+					let indexOf = stringIndexOfOccurrence(
+						eqn,
 						identifier,
 						occurrence,
 					);
@@ -524,15 +532,19 @@ function clickCallback(
 								occurrence,
 								eqnWithDecorations,
 								dataLatex,
+								eqn,
 							},
 						);
-					} else {
-						identifier = dataLatex.slice(
-							0,
-							indexOf + identifier.length,
-						);
-						occurrence = 1;
-					}
+						break;
+					} 
+					const filteredCount = counts.filter(obj => obj.pos < (indexOf as number))
+					indexOf += filteredCount[filteredCount.length - 1]?.length ?? 0;
+					identifier = dataLatex.slice(
+						0,
+						indexOf + identifier.length,
+					);
+					occurrence = 1;
+					break;
 				}
 			}
 			for (
@@ -666,8 +678,10 @@ function createClickCallback(renderedEqn: HTMLElement, eqnWithDecorations: strin
 		minEl.addClass(HIGHLIGHT_CLASS);
 		minEl.addEventListener("mouseleave", removeHighlight, { once: true });
 	});
+	let skip = false;
 	renderedEqn.addEventListener("mouseleave", removeHighlight);
-	renderedEqn.addEventListener("mousedown", (event) => {
+	function mousedown(event: MouseEvent) {
+		skip = true;
 		const eventTarget = getTargetElementFromMouseEvent(event);
 		if (!eventTarget) return;
 		const pos = clickCallback({event, target: eventTarget}, eqnWithDecorations, renderedEqn);
@@ -675,6 +689,14 @@ function createClickCallback(renderedEqn: HTMLElement, eqnWithDecorations: strin
 			event.preventDefault();
 			setPos(pos)
 		}
+	}
+	renderedEqn.addEventListener("mousedown", mousedown);
+	renderedEqn.addEventListener("pointerdown", mousedown)
+	renderedEqn.addEventListener("click", (event) => {
+		if (!skip) {
+			mousedown(event)
+		}
+		skip = false;
 	});
 }
 
