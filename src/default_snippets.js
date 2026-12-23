@@ -108,14 +108,14 @@ export default [
 
     {trigger: /([^\\])(exp|log|ln)/, replacement: "[[0]]\\[[1]]", options: "rmA"},
     {trigger: "conj", replacement: "^{*}", options: "mA"},
-    {trigger: "Re", replacement: "\\mathrm{Re}", options: "mA"},
-	{trigger: "Im", replacement: "\\mathrm{Im}", options: "mA"},
+    {trigger: "Re", replacement: "\\operatorname{Re}", options: "mA"},
+	{trigger: "Im", replacement: "\\operatorname{Im}", options: "mA"},
     {trigger: "bf", replacement: "\\mathbf{$0}", options: "mA"},
 	{trigger: "rm", replacement: "\\mathrm{$0}$1", options: "mA"},
 
     // Linear algebra
     {trigger: /([^\\])(det)/, replacement: "[[0]]\\[[1]]", options: "rmA"},
-    {trigger: "trace", replacement: "\\mathrm{Tr}", options: "mA"},
+    {trigger: "trace", replacement: "\\operatorname{Tr}", options: "mA"},
 
     // More operations
 	{trigger: "([a-zA-Z])hat", replacement: "\\hat{[[0]]}", options: "rmA"},
