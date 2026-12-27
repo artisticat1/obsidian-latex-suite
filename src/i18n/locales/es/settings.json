@@ -72,7 +72,7 @@
 		},
 		"display-live-preview": {
 			"name": "Mostrar en modo Vista previa",
-			"desc": "Define si se muestra la vista flotante en el modo vista previa (Live Preview). El cursor y el resaltado de delimitadores solo aparecen en esta vista flotante y no en la de Obsidian."
+			"desc": "Define si se muestra la vista flotante en el modo Vista previa (Live Preview) dentro de las ecuaciones de bloque. El cursor y el resaltado de delimitadores solo aparecen en esta vista flotante y no en la vista previa de Obsidian."
 		}
 	},
 	"auto-fraction": {
@@ -179,7 +179,7 @@
 		},
 		"code-languages": {
 			"name": "Lenguajes a interpretar como ecuaciones",
-			"desc": "Lenguajes para bloques de código, separados por comas, que deberían interpretar el bloque completo como una ecuación."
+			"desc": "Una lista de lenguajes de bloques de código, separados por comas, que deberían interpretar el bloque completo como una ecuación."
 		},
 		"snippet-debug-mode": {
 			"name": "Modo de depuración",
