@@ -183,7 +183,7 @@
 		},
 		"snippet-debug-mode": {
 			"name": "Modo de depuración",
-			"desc": "Establece el volumen de información que se obtiene sobre la expansión de snippets. Configúralo en <code>info</code> o <code>verbose</code> para identificar qué snippet es expandido. El modo verboso imprimirá más información hacia la consola en modo depuración.",
+			"desc": "Establece el nivel de detalle de la información que se registra sobre la expansión de snippets. Configúralo en <code>info</code> o <code>verbose</code> para identificar qué snippet es expandido. El modo verboso imprimirá más información hacia la consola de desarrollador, en modo depuración.",
 			"options": {
 				"off": "Desactivado",
 				"info": "Info",
@@ -249,7 +249,7 @@
 		},
 		"log-level": {
 			"name": "Nivel de registro",
-			"desc": "Define el volumen de información de depuración a registrar. Configúralo en <code>$t(settings:experimental.log-level.options.vverbose)</code> cuando quieras reportar errores.",
+			"desc": "Define el nivel de detalle de la información de depuración a registrar. Configúralo en <code>$t(settings:experimental.log-level.options.vverbose)</code> cuando quieras reportar errores.",
 			"options": {
 				"off": "Desactivado",
 				"info": "Info",
