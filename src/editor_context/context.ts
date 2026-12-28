@@ -162,7 +162,7 @@ export class Context implements PluginValue {
 		const codeBlockInfo = langIfWithinCodeblock(state);
 		const codeblockLanguage = codeBlockInfo?.codeblockLanguage ?? null;
 		const inCodeBlock = codeblockLanguage !== null;
-		const inCode = inCodeBlock ? false : withingCode(state)
+		const inCode = inCodeBlock ? false : withinCode(state)
 		this.mode.code = inCode;
 
 		// first, check if math mode should be "generally" on
@@ -559,7 +559,7 @@ function getLangFromCodeblockNode(
 		.split(" ")[0]!;
 }
 
-const withingCode = (state: EditorState): boolean => {
+const withinCode = (state: EditorState): boolean => {
 	const pos = state.selection.main.head;
 	const tree = syntaxTree(state);
 	return tree.resolveInner(pos, -1).name.includes(CODE_NODE);
