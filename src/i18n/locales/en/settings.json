@@ -71,8 +71,8 @@
 			"desc": "Whether to highlight the area within the nearest pair of brackets around the cursor in the popup preview."
 		},
 		"display-live-preview": {
-			"name": "Preview block math in live preview",
-			"desc": "Whether to display the popup preview in live preview mode in block math. The cursor and bracket highlighting will only be shown in this preview and not in obsidian's preview"
+			"name": "Preview block math in edit/live preview",
+			"desc": "Whether to display the popup preview in edit/live preview mode in block math. The cursor and bracket highlighting will only be shown in this preview and not in obsidian's preview"
 		}
 	},
 	"auto-fraction": {
