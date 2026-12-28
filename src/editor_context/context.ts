@@ -568,14 +568,17 @@ const withinCode = (state: EditorState): boolean => {
 const isWithinQuote = (state: EditorState): boolean => {
 	const pos = state.selection.main.head;
 	const tree = syntaxTree(state);
+	
+	let node: SyntaxNode | null = tree.resolveInner(pos, 0);
+	// when at the start, end or at a whitespace, there's no parent to go to
+	if (node && !node.name.includes(BLOCKQUOTE_NODE))
+		node = node.parent;
 
-	for (
-		let node = tree.resolveInner(pos, 0).parent;
-		node?.name?.includes(BLOCKQUOTE_NODE);
-		node = node.prevSibling
-	) {
+	while (node?.name?.includes(BLOCKQUOTE_NODE)) {
 		// only match when the callout is at the top level, otherwise math is rendered by obsidian
 		if (node.name.includes(CALLOUT_NODE) && node.name.includes(BLOCKQUOTE_L1_NODE)) return true;
+
+		node = node.prevSibling
 	}
 
 	return false;
