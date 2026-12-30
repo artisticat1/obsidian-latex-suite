@@ -126,7 +126,6 @@ export class Mode {
 	codeBlock: string | boolean;
 	code: boolean;
 	textEnv: boolean;
-	quote: boolean;
 	snippetlessEnv: boolean;
 	all: boolean;
 
@@ -138,7 +137,6 @@ export class Mode {
 		codeBlock,
 		code,
 		textEnv,
-		quote,
 		snippetlessEnv,
 		all,
 	}: {
@@ -149,7 +147,6 @@ export class Mode {
 		codeBlock: string | boolean;
 		code: boolean;
 		textEnv: boolean;
-		quote: boolean;
 		snippetlessEnv: boolean;
 		all: boolean;
 	}) {
@@ -160,7 +157,6 @@ export class Mode {
 		this.codeBlock = codeBlock;
 		this.code = code;
 		this.textEnv = textEnv;
-		this.quote = quote;
 		this.snippetlessEnv = snippetlessEnv;
 		this.all = all;
 	}
@@ -202,7 +198,6 @@ export class Mode {
 		this.codeBlock = this.codeBlock === false ? true : false;
 		this.code = !this.code;
 		this.textEnv = !this.textEnv;
-		// TODO: only invert quote if read from source
 		this.snippetlessEnv = !this.snippetlessEnv;
 		this.all = !this.all;
 	}
@@ -215,7 +210,6 @@ export class Mode {
 		let codeBlock: string | boolean = false;
 		let code = false;
 		let textEnv = false;
-		let quote = false;
 		let snippetlessEnv = false;
 
 		for (const flag_char of source) {
@@ -242,7 +236,6 @@ export class Mode {
 				case "C":
 					code = true;
 					break;
-				// TODO: read quote from source?
 			}
 		}
 
@@ -262,7 +255,6 @@ export class Mode {
 			codeBlock,
 			code,
 			textEnv,
-			quote,
 			snippetlessEnv,
 			all: false,
 		})
@@ -276,7 +268,6 @@ export class Mode {
 				mode.codeBlock !== false ||
 				mode.textEnv ||
 				mode.code
-				// TODO: quote?
 			)
 		) {
 			// for backwards compat we need to assume that this is a catchall mode then

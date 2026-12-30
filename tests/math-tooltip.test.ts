@@ -50,7 +50,7 @@ async function ensureContext(contextId: ContextId<PreviewContext>) {
 				}
 				return [elements.length, await context.isVisible(elements.item(0), threshold)]
 			}
-			const webContents = await electron.remote.getCurrentWebContents();
+			const webContents = electron.remote.getCurrentWebContents();
 			const debug = webContents.debugger;
 			if (!debug.isAttached()) {
 				debug.attach("1.3");
@@ -92,6 +92,7 @@ describe("math preview", () => {
 	})
 	beforeEach(async () => {
 		await createContextId(contextId);
+		await ensureContext(contextId);
 	})
 	
 	it("should hide tooltip when dragging text over it", async () => {
@@ -168,7 +169,7 @@ describe("math preview", () => {
 	it("should show tooltip fully in table", async () => {
 		const result = await evalInObsidian({
 			contextId,
-			callback: async ({ lib: {view, plugin, waitUntil}, context }) => {
+			callback: async ({ lib: {view, plugin}, context }) => {
 				plugin.settings.mathPreviewPositionIsAbove = true;
 				await plugin.saveSettings();
 				plugin.ensureEditorMode("preview");
@@ -179,7 +180,71 @@ describe("math preview", () => {
 			},
 		});
 		expect(result).toEqual([1, true]);
-	})	
+	})
+
+	it("should tooltip when equation not visible in live preview", async () => {
+		const result = await evalInObsidian({
+			contextId,
+			callback: async ({ lib: {view, plugin} }) => {
+				plugin.ensureEditorMode("preview");
+				plugin.settings.mathPreviewLivePreviewDisplay = false;
+				await plugin.saveSettings();
+const markdown = `
+> [!something]
+> with
+> some
+> $%1math s$ and $$%1di\text{$abc$}splay  Math$$ and text after 
+> > plus a normal quote inside the callout with
+> > $$%1my math$$
+
+> quote
+> with
+> > [!block] Title
+> > and
+> > some $$%0mmo  death$$ text
+>
+> > something
+> > $$%0math$$
+
+- $$%0abc$$
+- > [!def] abc
+  > some text
+  > $$%0abc$$
+`;
+				const pattern = /%([01])/g;
+				const source = markdown.replaceAll(pattern, "");
+				let offset = 0;
+				const mathLocations = markdown.matchAll(pattern).map(match => {
+					const index = match.index - offset;
+					offset += match[0].length;
+					const show_tooltip = match[1]! === "1"
+					return { show_tooltip, pos: index };
+				})
+				view.setDoc(source);
+				plugin.getActiveEditorView()?.focus();
+				const ctx = plugin.test.getContextPlugin(view);
+				const results = [];
+				for (const loc of mathLocations) {
+					view.dispatch({
+						selection: { head: loc.pos, anchor: loc.pos },
+					})
+					await nextFrame();
+					const elements = activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip");
+					const tooltip_shown = elements.length === 1
+					const bound = ctx.getBounds()!
+					const el = view.domAtPos(bound.outer_end);
+					const obsidian_rendered = el.node instanceof HTMLElement ? el.node.querySelector(".cm-embed-block") : null;
+					if (tooltip_shown !== loc.show_tooltip) {
+						results.push(tooltip_shown)
+					} else if (!!obsidian_rendered === loc.show_tooltip) {
+						results.push(view.state.sliceDoc(0, loc.pos))
+					}
+				}
+				return results
+			},
+		});
+		expect(result).toStrictEqual([]);
+	})
 
 	it("should show tooltip fully in canvas", async () => {
 		const result = await evalInObsidian({
@@ -196,7 +261,7 @@ describe("math preview", () => {
 				const rect = el.getBoundingClientRect();
 				const x = (rect.left + rect.right) / 2;
 				const y = (rect.top + rect.bottom) / 2;
-				const webContents = await electron.remote.getCurrentWebContents();
+				const webContents = electron.remote.getCurrentWebContents();
 				webContents.sendInputEvent({type: "mouseMove", x, y})	
 				await nextFrame();
 				webContents.sendInputEvent({type: "mouseDown", x, y, button: "left", clickCount: 2})

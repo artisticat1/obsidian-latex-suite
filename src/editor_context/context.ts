@@ -100,7 +100,6 @@ export class Context implements PluginValue {
 			codeBlock: false,
 			code: false,
 			textEnv: false,
-			quote: false,
 			snippetlessEnv: false,
 			all: false,
 		})
@@ -151,7 +150,6 @@ export class Context implements PluginValue {
 			codeBlock: false,
 			code: false,
 			textEnv: false,
-			quote: false,
 			snippetlessEnv: false,
 			all: false,
 		});
@@ -189,7 +187,6 @@ export class Context implements PluginValue {
 
 		this.mode.text = !inCodeBlock && !inMath;
 
-		this.mode.quote = isWithinQuote(state);
 	}
 
 	*getEnvNames(pos: number = this.pos): Generator<StackOutput, void, unknown> {
@@ -565,7 +562,7 @@ const withinCode = (state: EditorState): boolean => {
 	return tree.resolveInner(pos, -1).name.includes(CODE_NODE);
 };
 
-const isWithinQuote = (state: EditorState): boolean => {
+export const isWithinQuote = (state: EditorState): boolean => {
 	const pos = state.selection.main.head;
 	const tree = syntaxTree(state);
 	
@@ -583,3 +580,4 @@ const isWithinQuote = (state: EditorState): boolean => {
 
 	return false;
 }
+

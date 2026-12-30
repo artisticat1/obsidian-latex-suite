@@ -1,7 +1,7 @@
 import { type Tooltip, showTooltip, EditorView, ViewUpdate, tooltips, type Rect, type PluginValue, ViewPlugin } from "@codemirror/view";
 import { StateField, EditorState, EditorSelection, StateEffect, Compartment, Prec } from "@codemirror/state";
 import { renderMath, finishRenderMath, editorLivePreviewField } from "obsidian";
-import { type Bounds, type CMBound, Context, getContextPlugin, MathMode } from "src/editor_context/context";
+import { type Bounds, type CMBound, Context, getContextPlugin, MathMode, isWithinQuote } from "src/editor_context/context";
 import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
 import { syntaxTree } from "@codemirror/language";
 import { cmDarkClass, cmLightClass, createElement, getTargetElementFromMouseEvent, getTargetHTMLElementFromMouseEvent, isNodeHtmlElement } from "./obsidian_utils";
@@ -712,7 +712,7 @@ function shouldShowTooltip(state: EditorState, ctx: Context): Bounds | null {
 	if (!ctx.mode.inMath()) return null;
 	const settings = getLatexSuiteConfig(state);
 	const isLivePreview = state.field(editorLivePreviewField);
-	if (ctx.mode.blockMath && (isLivePreview && !ctx.mode.quote) && !settings.mathPreviewLivePreviewDisplay) return null;
+	if (ctx.mode.blockMath && (isLivePreview && !isWithinQuote(state)) && !settings.mathPreviewLivePreviewDisplay) return null;
 
 	const eqnBounds = ctx.getBounds();
 	if (!eqnBounds) return null;
