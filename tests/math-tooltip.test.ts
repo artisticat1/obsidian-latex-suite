@@ -274,6 +274,7 @@ const markdown = `
 				const large_matrix = "\\begin{pmatrix}" + Array(rows).fill(0).map(() => Array(rows).fill("0").join("&")).join("\\\\") + "\\end{pmatrix}";
 				cView.focus();
 				cView.setDoc(`|$${large_matrix}$|$E=mc^2$\n|---|---|\n|$E=mc^2$|$E=mc^2$|\n`, "|$\\begin{pmatrix}0&0&0".length);
+				await nextFrame();
 				const pos = `|$${large_matrix}$|$E=mc^2$`.length;
 				cView.dispatch({
 					changes: {
