@@ -4,6 +4,7 @@ import { renderMath, finishRenderMath, editorLivePreviewField } from "obsidian";
 import { type Bounds, type CMBound, Context, getContextPlugin, MathMode } from "src/editor_context/context";
 import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
 import { syntaxTree } from "@codemirror/language";
+import type { SyntaxNode } from "@lezer/common";
 import { cmDarkClass, cmLightClass, createElement, getTargetElementFromMouseEvent, getTargetHTMLElementFromMouseEvent, isNodeHtmlElement } from "./obsidian_utils";
 import { isBoundMultiline } from "src/utils/editor_utils";
 import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
@@ -21,6 +22,10 @@ type MathTooltip = {
 const HIGHLIGHT_CLASS = "mjx-latex-suite-math-preview-highlight";
 const CURSOR_CLASS = "mjx-latex-suite-cursor";
 export const updateTooltipEffect = StateEffect.define<MathTooltip[]>();
+
+const BLOCKQUOTE_NODE = "HyperMD-quote";
+const BLOCKQUOTE_L1_NODE = "HyperMD-quote-1";
+const CALLOUT_NODE = "HyperMD-callout";
 
 function getParentDocumentCoords(view: EditorView, pos: number, above: boolean, dom: HTMLElement): Rect {
 	const coords = view.coordsAtPos(pos);
@@ -708,11 +713,29 @@ function stringIndexOfOccurrence(str: string, subStr: string, occurrence: number
 	return index;
 }
 
+function isWithinQuote(state: EditorState): boolean {
+	const tree = syntaxTree(state);
+	
+	let node: SyntaxNode | null = tree.resolveInner(state.selection.main.head, 0);
+	// when the cursor is at the start, end or at a whitespace, there's no parent to go to
+	if (node && !node.name.includes(BLOCKQUOTE_NODE))
+		node = node.parent;
+
+	while (node?.name?.includes(BLOCKQUOTE_NODE)) {
+		// only match when the callout is at the top level, otherwise math is rendered by obsidian
+		if (node.name.includes(CALLOUT_NODE) && node.name.includes(BLOCKQUOTE_L1_NODE)) return true;
+
+		node = node.prevSibling;
+	}
+
+	return false;
+}
+
 function shouldShowTooltip(state: EditorState, ctx: Context): Bounds | null {
 	if (!ctx.mode.inMath()) return null;
 	const settings = getLatexSuiteConfig(state);
 	const isLivePreview = state.field(editorLivePreviewField);
-	if (ctx.mode.blockMath && isLivePreview && !settings.mathPreviewLivePreviewDisplay) return null;
+	if (ctx.mode.blockMath && (isLivePreview && !isWithinQuote(state)) && !settings.mathPreviewLivePreviewDisplay) return null;
 
 	const eqnBounds = ctx.getBounds();
 	if (!eqnBounds) return null;
