@@ -41,10 +41,6 @@ const CLOSE_CODEBLOCK_NODE =
 	"HyperMD-codeblock_HyperMD-codeblock-bg_HyperMD-codeblock-end_HyperMD-codeblock-end-bg";
 const CODE_NODE = "inline-code";
 
-const BLOCKQUOTE_NODE = "HyperMD-quote";
-const BLOCKQUOTE_L1_NODE = "HyperMD-quote-1";
-const CALLOUT_NODE = "HyperMD-callout";
-
 export type StackOutput = (
 	| {
 			kind: "command";
@@ -561,23 +557,3 @@ const withinCode = (state: EditorState): boolean => {
 	const tree = syntaxTree(state);
 	return tree.resolveInner(pos, -1).name.includes(CODE_NODE);
 };
-
-export const isWithinQuote = (state: EditorState): boolean => {
-	const pos = state.selection.main.head;
-	const tree = syntaxTree(state);
-	
-	let node: SyntaxNode | null = tree.resolveInner(pos, 0);
-	// when at the start, end or at a whitespace, there's no parent to go to
-	if (node && !node.name.includes(BLOCKQUOTE_NODE))
-		node = node.parent;
-
-	while (node?.name?.includes(BLOCKQUOTE_NODE)) {
-		// only match when the callout is at the top level, otherwise math is rendered by obsidian
-		if (node.name.includes(CALLOUT_NODE) && node.name.includes(BLOCKQUOTE_L1_NODE)) return true;
-
-		node = node.prevSibling
-	}
-
-	return false;
-}
-
