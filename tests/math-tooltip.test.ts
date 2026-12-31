@@ -193,7 +193,7 @@ const markdown = `
 > [!something]
 > with
 > some
-> $%1math s$ and $$%1di\text{$abc$}splay  Math$$ and text after 
+> $%1math s$ and $$%1di\\text{$abc$}splay  Math$$ and text after
 > > plus a normal quote inside the callout with
 > > $$%1my math$$
 
@@ -211,33 +211,41 @@ const markdown = `
   > some text
   > $$%0abc$$
 `;
-				const pattern = /%([01])/g;
-				const source = markdown.replaceAll(pattern, "");
+				const pattern = /%(?<tooltip>[01])/g;
+				let index = 0;
 				let offset = 0;
-				const mathLocations = markdown.matchAll(pattern).map(match => {
-					const index = match.index - offset;
-					offset += match[0].length;
-					const show_tooltip = match[1]! === "1"
-					return { show_tooltip, pos: index };
-				})
+				const mathLocations: {pos: number, show_tooltip: boolean, className: string}[] = [];
+				const source = markdown.replaceAll(pattern, (match: string, ...args) => {
+					const groups: {tooltip: string} = args[args.length - 1]!
+					const matchIndex: number = args[args.length - 3];
+					const tooltip = groups.tooltip === "1" ? "tooltip" : "obsidian";
+					const className = `mjx-latex-suite-mathpopup-testing-${tooltip}-${index++}`;
+					const replacement = `\\class{${className}}`;
+					const pos = matchIndex - offset;
+					offset = offset - replacement.length + match.length;
+					mathLocations.push({
+						pos,
+						show_tooltip: tooltip === "tooltip",
+						className,
+					})
+					return replacement
+				});
 				view.setDoc(source);
 				plugin.getActiveEditorView()?.focus();
-				const ctx = plugin.test.getContextPlugin(view);
 				const results = [];
 				for (const loc of mathLocations) {
 					view.dispatch({
 						selection: { head: loc.pos, anchor: loc.pos },
 					})
 					await nextFrame();
-					const elements = activeWindow.document.querySelectorAll("div.cm-tooltip-cursor.cm-tooltip");
-					const tooltip_shown = elements.length === 1
-					const bound = ctx.getBounds()!
-					const el = view.domAtPos(bound.outer_end);
-					const obsidian_rendered = el.node instanceof HTMLElement ? el.node.querySelector(".cm-embed-block") : null;
-					if (tooltip_shown !== loc.show_tooltip) {
-						results.push(tooltip_shown)
-					} else if (!!obsidian_rendered === loc.show_tooltip) {
-						results.push(view.state.sliceDoc(0, loc.pos))
+					const elements = activeDocument.querySelectorAll(`[class="${loc.className}"]`)
+					if (elements.length !== 1) {
+						results.push(loc.className)
+					}
+					const el = elements.item(0);
+					const isTooltip = el.matchParent(".cm-tooltip.cm-tooltip-cursor") !== null;
+					if (loc.show_tooltip !== isTooltip) {
+						results.push(loc.className)
 					}
 				}
 				return results
