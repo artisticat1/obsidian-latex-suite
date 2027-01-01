@@ -146,6 +146,7 @@ export default class LatexSuitePlugin extends Plugin implements LatexSuitePlugin
 		i18next.addResourceBundle("en", "settings", resources.en.settings)
 		i18next.addResourceBundle("zh", "settings", resources.zh.settings)
 		i18next.addResourceBundle("es", "settings", resources.es.settings)
+		i18next.addResourceBundle("ja", "settings", resources.ja.settings)
 		await this.loadSettings();
 
 		this.loadIcons();
