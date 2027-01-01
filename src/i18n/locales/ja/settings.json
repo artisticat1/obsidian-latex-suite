@@ -1,0 +1,309 @@
+{
+	"snippets": {
+		"heading": "スニペット",
+		"enabled": {
+			"name": "有効",
+			"desc": "スニペットを有効にするかどうかを設定します。スニペットの書き方については<a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#snippets\">ドキュメント</a>を参照してください。"
+		},
+		"snippets": {
+			"name": "スニペット",
+			"desc": "ここにスニペットを入力します。各スニペットの後にカンマを付け、バックスラッシュは <code>\\\\</code> のように二重にエスケープしてください。<code>//</code> で始まる行はコメントとして無視されます。"
+		},
+		"load-from-file": {
+			"name": "ファイルまたはフォルダからスニペットを読み込む",
+			"desc": "プラグイン設定の代わりに、指定したファイルまたはフォルダ内のすべてのファイルからスニペットを読み込むかどうかを設定します。"
+		},
+		"file-path": {
+			"name": "スニペットのファイルまたはフォルダの場所",
+			"desc": "スニペットを読み込むファイルまたはフォルダを指定します。デスクトップでは ~/ または絶対パスを使用できます。OS によっては、保管庫外や隠しフォルダ内のファイルの変更は監視されない場合があります。"
+		}
+	},
+	"conceal": {
+		"heading": "コンシール（表示の省略・整形）",
+		"enabled": {
+			"name": "有効",
+			"desc": "LaTeX 構文を隠して見やすい形式で表示し、数式を読みやすくします。<br>例：<code>\\dot{x}^{2} + \\dot{y}^{2}</code> は <code>ẋ² + ẏ²</code>、<code>\\sqrt{ 1-\\beta^{2} }</code> は <code>√(1-β²)</code> と表示されます。<br>カーソル位置の LaTeX は元の構文で表示されます。<br><br>初心者を混乱させないようデフォルトでは無効です。プラグインに慣れたら有効にすることをおすすめします。"
+		},
+		"reveal-delay": {
+			"name": "再表示の遅延（ms）",
+			"desc": "カーソルが LaTeX 上に移動した際、元の構文を表示するまでの遅延時間（ミリ秒）です。デフォルトは 0（即座に表示）です。<br><br>300 などの正の数を設定すると、矢印キーで数式内を移動しやすくなります。<br><br>0 以上の整数を指定してください。"
+		},
+		"conceal-maps": {
+			"name": "コンシールマップ",
+			"desc": "マクロや記号のコンシールを追加・削除するためのマップです。<br>たとえば <code>\\quad</code> を空白として隠したくない場合や、<code>\\euro</code> のようなカスタムマクロがある場合に <code>cmd_symbols</code> マップへ <code>€</code> を追加できます。<br><br>\n<code>operators</code> と <code>function_macros</code> 以外のマップは、追加時は <code>\"euro\": \"€\"</code>、削除時は <code>\"quad\": null</code> の形式を使います。<br><code>operators</code> は <code>\"sin\": false</code> のように <code>\\sin</code> を <code>sin</code> に隠すかどうかを指定します。<br><br>JSON 形式のみ対応しているため、コメントや末尾のカンマは使用できません。<br><br>詳細は<a href='https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#conceal-maps'>Conceal Maps</a>を参照してください。"
+		}
+	},
+	"highlight-brackets": {
+		"heading": "括弧のハイライトと色付け",
+		"color-brackets": {
+			"name": "対応する括弧に色を付ける",
+			"desc": "対応する括弧のペアに色を付けるかどうかを設定します。"
+		},
+		"highlight-brackets": {
+			"name": "カーソル付近の対応する括弧をハイライト",
+			"desc": "カーソルが括弧に隣接しているとき、対応する括弧をハイライト表示します。"
+		},
+		"color-math": {
+			"name": "数式デリミタに色を付ける",
+			"desc": "このプラグインのパーサーに基づいて、エディタ内で対応している／していない数式デリミタに色を付けるかどうかを設定します。このパーサーはエディタ／構文ハイライトのパーサーよりも閲覧ビューのパーサーに近い動作をします。"
+		}
+	},
+	"math-preview": {
+		"heading": "数式ポップアッププレビュー",
+		"enabled": {
+			"name": "有効",
+			"desc": "数式内にいるときに、レンダリングされた数式のポップアッププレビューを表示します。<br><br>すべてのインライン数式と、ソースモード時のブロック数式で表示されます。"
+		},
+		"position": {
+			"name": "表示位置",
+			"desc": "数式ソースに対してポップアッププレビューを表示する位置です。",
+			"options": {
+				"above": "上",
+				"below": "下"
+			}
+		},
+		"cursor-symbol": {
+			"name": "カーソル記号",
+			"desc": "ポップアッププレビューでカーソルとして表示する記号（例：{{cursor}}）です。空欄にすると無効になります。"
+		},
+		"highlight-brackets": {
+			"name": "プレビュー内で括弧をハイライト",
+			"desc": "ポップアッププレビュー内で、カーソルを囲む最も内側の括弧内の範囲をハイライトするかどうかを設定します。"
+		},
+		"display-live-preview": {
+			"name": "ライブプレビューで表示",
+			"desc": "ライブプレビューモードでツールチップを表示するかどうかを設定します。カーソル表示と括弧ハイライトは、Obsidian 標準のプレビューではなくこのプレビューでのみ表示されます。"
+		}
+	},
+	"auto-fraction": {
+		"heading": "自動分数",
+		"enabled": {
+			"name": "有効",
+			"desc": "自動分数を有効にするかどうかを設定します。"
+		},
+		"fraction-symbol": {
+			"name": "分数記号",
+			"desc": "置換に使用する分数記号です。例：<code>\\frac</code>、<code>\\dfrac</code>、<code>\\tfrac</code>。"
+		},
+		"excluded-environments": {
+			"name": "除外する環境",
+			"desc": "自動分数を実行しない環境の一覧です。たとえば <code>e^{...}</code> のような指数内で除外するには <code>[\"^{\", \"}\"]</code> を指定します。"
+		},
+		"breaking-characters": {
+			"name": "区切り文字",
+			"desc": "分数の開始／終了を示す文字の一覧です。例：<code>+</code> を含めると <code>a+b/c</code> は <code>a+\\frac{b}{c}</code> に展開されます。含めない場合は <code>\\frac{a+b}{c}</code> に展開されます。"
+		},
+		"space-symbols": {
+			"name": "スペース許容記号",
+			"desc": "マクロの直後にスペースを置けることを示すマクロをカンマ区切りで指定します。例：<code>cdot</code> を含めると <code>a\\cdot b/</code> は <code>\\frac{a \\cdot b}{}</code> に展開されます。"
+		}
+	},
+	"matrix-shortcuts": {
+		"heading": "行列ショートカット",
+		"enabled": {
+			"name": "有効",
+			"desc": "行列ショートカットを有効にするかどうかを設定します。"
+		},
+		"environments": {
+			"name": "環境",
+			"desc": "行列ショートカットを有効にする環境名をカンマ区切りで指定します。"
+		},
+		"macros": {
+			"name": "マクロ",
+			"desc": "行列ショートカットを有効にするマクロ名をカンマ区切りで指定します。"
+		}
+	},
+	"tabout": {
+		"heading": "タブアウト",
+		"enabled": {
+			"name": "有効",
+			"desc": "タブアウトを有効にするかどうかを設定します。"
+		},
+		"closing-brackets": {
+			"name": "閉じ括弧",
+			"desc": "タブアウト対象の閉じ括弧をカンマ区切りで指定します。"
+		},
+		"exit-EOL": {
+			"name": "行末でのみ数式を抜ける",
+			"desc": "カーソルが行末にあるときのみ数式を抜けるかどうかを設定します。"
+		}
+	},
+	"auto-enlarge": {
+		"heading": "括弧の自動拡大",
+		"enabled": {
+			"name": "有効",
+			"desc": "sum、int、frac などを含む括弧を自動的に大きくするかどうかを設定します。"
+		},
+		"triggers": {
+			"name": "トリガー",
+			"desc": "括弧の自動拡大を発動する記号をカンマ区切りで指定します。"
+		},
+		"space": {
+			"name": "スペース",
+			"desc": "<code>\\left(</code> の後と <code>\\right)</code> の前にスペースを入れるかどうかを設定します。"
+		}
+	},
+	"advanced-snippets": {
+		"heading": "高度なスニペット設定",
+		"variables": {
+			"name": "スニペット変数",
+			"desc": "スニペット作成時にショートカットとして使えるスニペット変数を定義します。"
+		},
+		"load-variables-from-file": {
+			"name": "ファイルまたはフォルダからスニペット変数を読み込む",
+			"desc": "プラグイン設定の代わりに、指定したファイルまたはフォルダ内のすべてのファイルからスニペット変数を読み込むかどうかを設定します。"
+		},
+		"variables-file-path": {
+			"name": "スニペット変数のファイルまたはフォルダの場所",
+			"desc": "スニペット変数を読み込むファイルまたはフォルダを指定します。デスクトップでは ~/ または絶対パスを使用できます。OS によっては、保管庫外や隠しフォルダ内のファイルの変更は監視されない場合があります。"
+		},
+		"word-delimiters": {
+			"name": "単語の区切り文字",
+			"desc": "スニペットの <code>w</code> オプションで単語境界として扱う記号を指定します。"
+		},
+		"trailing-whitespace": {
+			"name": "インライン数式の末尾の空白を削除",
+			"desc": "インライン数式ブロックの末尾でスニペットを展開したときに、末尾の空白を削除するかどうかを設定します。"
+		},
+		"auto-delete$": {
+			"name": "空のインライン数式で $ を削除すると閉じ $ も削除",
+			"desc": "空のインライン数式内で開始の $ を削除したときに、閉じの $ も一緒に削除するかどうかを設定します。"
+		},
+		"suppress-IME": {
+			"name": "IME が有効なときはスニペットを発動しない",
+			"desc": "IME が有効なときにスニペットの展開を抑制するかどうかを設定します。"
+		},
+		"suppress-IME-warning": {
+			"name": "IME 警告を表示しない",
+			"desc": "<code>$t(settings:advanced-snippets.suppress-IME.name)</code> が有効なときに起動時の警告を表示するかどうかを設定します。IME の制限を理解している場合は無効にできます。現在、IME をサポートしているのは iOS および Android のタッチ／スワイプキーボード（Gboard など）のみです。詳細は<a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#IME-keyboards\">こちら</a>を参照してください。"
+		},
+		"code-languages": {
+			"name": "数式モードとして扱うコード言語",
+			"desc": "コードブロック全体を数式ブロックとして扱う言語名をカンマ区切りで指定します。"
+		},
+		"snippet-debug-mode": {
+			"name": "スニペットデバッグモード",
+			"desc": "スニペット展開に関するデバッグログのレベルを設定します。どのスニペットがどのように展開されたかを調べるには <code>info</code> または <code>verbose</code> を設定してください。verbose モードではほとんどの情報が出力レベル debug で開発者コンソールに記録されます。",
+			"options": {
+				"off": "オフ",
+				"info": "情報",
+				"verbose": "詳細"
+			}
+		},
+		"text-macros": {
+			"name": "テキストマクロ",
+			"desc": "テキストとして扱うマクロの一覧です。<ul><li>\"text\" マクロは LaTeX のテキストモードとして扱われ、<code>T</code> オプション付きのスニペットが展開されます。</li><li>\"restricted\" マクロは <code>\\begin</code> や <code>\\end</code> と同様に扱われます。<code>includedMacros</code> オプションにこれらのマクロが指定されているスニペットのみ展開されます。</li></ul><br>形式はスニペットの <code>includedMacros</code> と同じです。詳細は<a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#macro-scopes\">こちら</a>を参照してください。<br><br>JSON 形式のみ対応しているため、コメントや末尾のカンマは使用できません。"
+		},
+		"snippetless-macros": {
+			"name": "スニペット無効マクロ",
+			"desc": "<code>includedMacros</code> オプション付きのスニペットを除き、スニペットを展開しないマクロの一覧です。"
+		}
+	},
+	"vim": {
+		"enabled": {
+			"name": "Vim キーバインド",
+			"desc": "Vim キーバインドのオン／オフを切り替えます。Obsidian 本体側で Vim モードを有効にしておく必要があります。"
+		},
+		"select-mode": {
+			"name": "Vim：ビジュアルモードから選択モードへ切り替え",
+			"desc": "ビジュアルモードから選択モードへ切り替えるキーを割り当てます。空白を含まない Vim キーマップ形式で指定してください。空文字にすると無効になります。（選択モード＝挿入モードのキーバインド）"
+		},
+		"visual-mode": {
+			"name": "Vim：選択モードからビジュアルモードへ切り替え",
+			"desc": "選択モードからビジュアルモードへ切り替えるキーを割り当てます。空白を含まない Vim キーマップ形式で指定してください。例：<code>&lt;C-g&gt;&lt;C-A-i&gt;</code> = <code>Ctrl-g + Ctrl-Alt-i</code>。不具合を報告する前に、w など別のコマンドでキーバインドの動作を確認してください。Shift などの一部のキーは元の Vim プラグインの制限により動作しません。空文字にすると無効になります。（選択モード＝挿入モードのキーバインド）"
+		},
+		"matrix-enter": {
+			"name": "Vim：行列の改行を実行",
+			"desc": "行列環境で現在の行末に <code>\\\\</code> を追加して下の行に改行するキーを割り当てます。空文字にすると無効になります。"
+		}
+	},
+	"keymap": {
+		"heading": {
+			"name": "キーマップ",
+			"desc": "スニペットとタブアウト用の CodeMirror 6 キーマップです。"
+		},
+		"desc": "操作を発動するキーを設定します。<code>Ctrl-k Ctrl-a</code> のように CodeMirror 6 のキーマップ構文に従ってください。詳細は <a href=\"https://codemirror.net/6/docs/ref/#keymap\">codemirror keymap</a> を参照してください。<br><br>Obsidian や他のプラグインとの競合により、一部のキーマップは動作しない場合があります。<br><br>操作は一覧の上から順に展開されます。スニペット内のカスタムキーマップは <code>$t(settings:keymap.snippet)</code> と同じ優先度です。",
+		"snippet": "手動スニペットを展開",
+		"next-tabstop": "次のタブストップ",
+		"prev-tabstop": "前のタブストップ",
+		"tabout": "タブアウト",
+		"reverse-tabout": "逆方向タブアウト",
+		"matrix-newline": "行列：改行と \"\\\\\" を挿入",
+		"matrix-cell": "行列：\" & \" を挿入",
+		"matrix-exit": "行列：次の行へ移動",
+		"auto-fraction": "分数を展開"
+	},
+	"experimental": {
+		"heading": {
+			"name": "実験的機能",
+			"desc": "テスト段階であり、ユーザーからのフィードバックを必要とする機能です。後方互換性が壊れたり、設定が上書きされたりする場合があります。"
+		},
+		"snippet-recursion": {
+			"name": "スニペットの再帰展開",
+			"desc": "スニペットを連続して何回実行するかを設定します。0 にすると再帰を無効にします。<br><br><a href=\"https://github.com/artisticat1/obsidian-latex-suite/pull/536\">関連 PR／フィードバック</a>",
+			"invalid-notice": "スニペットの再帰回数は 0 以上の整数である必要があります。"
+		},
+		"excalidraw-enabled": {
+			"name": "Excalidraw 連携を有効化",
+			"desc": "Excalidraw 連携を有効または無効にします。"
+		},
+		"log-level": {
+			"name": "ログレベル",
+			"desc": "記録するデバッグ情報のレベルを設定します。バグ報告時は <code>$t(settings:experimental.log-level.options.vverbose)</code> に設定してください。",
+			"options": {
+				"off": "オフ",
+				"info": "情報",
+				"verbose": "詳細",
+				"vverbose": "超詳細"
+			}
+		},
+		"conceal-log-level": {
+			"name": "コンシールのログレベル",
+			"desc": "Issue <a href=\"https://github.com/artisticat1/obsidian-latex-suite/issues/549\">#549</a> 用の一時的な設定です。",
+			"options": {
+				"off": "オフ",
+				"verbose": "詳細"
+			}
+		},
+		"snippet-IME-version": {
+			"name": "スニペット IME 対応版",
+			"desc": "IME 変換確定後のキー入力時に自動スニペットを展開するかどうかを設定します。IME／日本語・中国語キーボードの一部問題が改善する場合があります。"
+		},
+		"math-elements-clickable": {
+			"name": "数式要素をクリック可能にする",
+			"desc": "数式要素をクリックすると、対応するソースコード付近へカーソルを移動する機能を有効にします。これは Obsidian と MathJax の制限下での近似的な機能です。数式ツールチップではなく Obsidian がレンダリングした要素をクリックすると遅延や揺れが生じる場合があり、MathJax から十分な情報が得られない場合はカーソルが移動しないか、正しい位置に移動しないことがあります。たとえば <code>\\;\\LongRightArrow\\;</code> に展開される <code>\\implies</code> マクロは動作しません。"
+		}
+	},
+	"tooltips": {
+		"reset-to-defaults": "デフォルトの{{variable}}にリセット",
+		"trash": "{{variable}}をすべて削除",
+		"snippet-bug": "GitHub でバグを報告",
+		"snippet-info": "スニペットのクイック概要を開く",
+		"snippet-help": "GitHub Discussions で質問する"
+	},
+	"editor-types": {
+		"snippets": "スニペット",
+		"snippetVariables": "スニペット変数",
+		"concealMaps": "コンシールマップ",
+		"textMacros": "テキストマクロ"
+	},
+	"confirmation": {
+		"delete-custom": "本当によろしいですか？作成したカスタム{{variable}}はすべて削除されます。",
+		"cancel": "キャンセル"
+	},
+	"ime-warning": "{{name}}: このプラグインは IME キーボードをサポートしていますが、現在 <code>$t(advanced-snippets.heading) > $t(advanced-snippets.suppress-IME.name)</code> が有効になっています。自動スニペットを完全に使うにはプラグイン設定でこの項目を無効にできます。ただし IME 使用中に意図せずスニペットが発動する可能性があります。この警告を非表示にするには <code>$t(advanced-snippets.suppress-IME-warning.name)</code> を有効にしてください。",
+	"legacy-editor-warning": "{{name}}: このプラグインはレガシーエディタに対応していません。使用するにはライブプレビューモードに切り替えてください。",
+	"file-watch": {
+		"parse-variable-failed": "変数ファイル {{file}} の解析に失敗しました：{{error}}",
+		"parse-snippet-failed": "スニペットファイル {{file}} の解析に失敗しました：{{error}}"
+	},
+	"switch-to-english": "英語に切り替え",
+	"switch-to-default-language": "デフォルト言語に切り替え",
+	"translation": {
+		"name": "翻訳",
+		"desc": "翻訳はユーザーからの貢献に支えられています。問題を見つけた場合や新しい翻訳を追加したい場合は、<a href=\"https://github.com/artisticat1/obsidian-latex-suite/pulls\">GitHub</a> にプルリクエストを送ってください。翻訳の貢献方法については <a href=\"https://github.com/artisticat1/obsidian-latex-suite/blob/main/CONTRIBUTING.md\">CONTRIBUTING.md</a> を参照してください。"
+	},
+	"modal": {
+		"quick-syntax-preview--raw": "# クイック構文概要（[完全なドキュメント](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md)）\n\n## オプション\n\n- A : Auto（自動）。トリガーを入力した直後に展開します。省略した場合は Tab キーで展開します。（IME キーボードでは不安定な場合があります）\n- t : Text mode（テキストモード）。数式外でのみ実行します\n- m : Math mode（数式モード）。数式内でのみ実行します。M と n の両方を指定するのと同じです\n- M : Block math mode（ブロック数式モード）。`$$ ... $$` ブロック内でのみ実行します\n- n : Inline math mode（インライン数式モード）。`$ ... $` ブロック内でのみ実行します\n- r : [Regex（正規表現）](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#regex-snippets)。トリガーを正規表現として扱います\n- v : [Visual（ビジュアル）](https://github.com/artisticat1/obsidian-latex-suite/blob/main/DOCS.md#visual-snippets)。選択範囲に対してのみ実行します。（トリガーは 1 文字である必要があります）\n- w : Word boundary（単語境界）。トリガーの前後が `.`、`,`、`-` などの単語区切り文字である場合のみ実行します。\n- c : Code mode（コードモード）。```` ```...``` ```` ブロック内でのみ実行します\n- C : Inline code mode（インラインコードモード）。`` `...` `` ブロック内でのみ実行します\n- T : Math text mode（数式テキストモード）。`\\text{}` などのテキストマクロ内でのみ実行します\n- U : Skip undo（アンドゥをスキップ）。自動スニペット展開時に元に戻すと、スニペット削除→トリガー再挿入の 2 段階ではなく、トリガーキー入力前の状態へ戻ります。\n\n置換後の文字列に `$0`、`$1`、`${2:placeholder}` などを書くと、カーソルが移動するタブストップを挿入できます\n\nすべてのオプション：\n\n```typescript\ntype snippet = {\n  trigger: string | RegExp,\n  replacement: string | BaseNode[] | (replacement, options) => string | false,\n  options: string,\n  priority?: number = 0,\n  description?: string = \"no description provided\",\n  flags?: string = \"\",\n  triggerKey?: string = \"\",\n  language?: string,\n  excludedMacros?: Macro[],\n  excludedEnvironments?: string[],\n  includedMacros?: Macro[],\n  includedPaths?: string[] | string,\n  context?: (options) => boolean | ((options) => boolean)[],\n}\n```"
+	}
+}
