@@ -1,11 +1,11 @@
 import { EditorView } from "@codemirror/view";
-import { isBoundMultiline, setCursor } from "src/utils/editor_utils";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { type Bounds, getContextPlugin } from "src/editor_context/context";
-import { queueSnippet } from "src/snippets/codemirror/snippet_queue_state_field";
-import { expandSnippets } from "src/snippets/snippet_management";
+import { isBoundMultiline, setCursor } from "../utils/editor_utils";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { type Bounds, getContextPlugin } from "../editor_context/context";
+import { queueSnippet } from "../snippets/codemirror/snippet_queue_state_field";
+import { expandSnippets } from "../snippets/snippet_management";
 import { taboutByEnclosedBrackets } from "./tabout";
-import { ArrayNode, emptyInsertOptions, TabstopNode, TextNode } from "src/snippets/luasnip_api/node";
+import { ArrayNode, emptyInsertOptions, TabstopNode, TextNode } from "../snippets/luasnip_api/node";
 
 const newlineMatrixShortcutCallback = (view: EditorView, bounds: Bounds): boolean => {
 	const ctx = getContextPlugin(view);

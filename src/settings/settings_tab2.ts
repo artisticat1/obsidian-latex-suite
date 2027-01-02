@@ -3,13 +3,13 @@ import { DEFAULT_SETTINGS, EnvironmentSchema, validateTextMacros, type LatexSuit
 import { isNonEnglish, settings_translation, settings_translation_en } from "../i18n/i18n"
 import { EditorState, type Extension } from "@codemirror/state"
 import { EditorView, ViewUpdate } from "@codemirror/view"
-import { parseSnippetVariables, parseSnippets } from "src/snippets/parse"
+import { parseSnippetVariables, parseSnippets } from "../snippets/parse"
 import { basicSetup } from "./ui/snippets_editor/extensions"
-import LatexSuitePlugin from "src/main"
+import LatexSuitePlugin from "../main"
 import { FileSuggest } from "./ui/file_suggest"
 import * as v from "valibot"
 import { EMPTY_SETTINGS } from "./empty_settings"
-import { MappingSchema } from "src/editor_extensions/conceal_maps"
+import { MappingSchema } from "../editor_extensions/conceal_maps"
 
 
 type Definition<K> = K extends keyof LatexSuitePluginSettings ? SettingDefinition<K> : never

@@ -2,10 +2,10 @@ import { EditorView, type PluginValue, ViewPlugin, ViewUpdate } from "@codemirro
 import { type Bounds, type CMBound, MathMode } from "./context";
 import { EditorState } from "@codemirror/state";
 import type { SyntaxNode, SyntaxNodeRef } from "@lezer/common";
-import { modifiedSyntaxTree } from "src/parser/language";
-import { getClassListFromElement, Type } from "src/parser/mathjax-parser";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { latex } from "src/parser/latex-terms";
+import { modifiedSyntaxTree } from "../parser/language";
+import { getClassListFromElement, Type } from "../parser/mathjax-parser";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { latex } from "../parser/latex-terms";
 
 
 type EquationInfo = { text: string; bound: MathBoundWithTree; overlay: CMBound; };

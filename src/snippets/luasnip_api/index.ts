@@ -1,9 +1,9 @@
-import type { MathlessMacroArgs } from "src/editor_context/default_text_areas";
+import type { MathlessMacroArgs } from "../../editor_context/default_text_areas";
 import type { SnippetVariables } from "../parse";
 import { get_all_macros } from "./macros";
 import { ArrayNode, BaseNode, CaptureNode, SnippetStringNode, TabstopNode, TextNode } from "./node";
-import type { UpdateHandler } from "src/api";
-import { modifiedSyntaxTree } from "src/parser/language";
+import type { UpdateHandler } from "../../api";
+import { modifiedSyntaxTree } from "../../parser/language";
 
 // For now SnippetNode, VisualSnippetNode and ArrayNode remain internal api only,
 // as I am not sure how bug proof it would be/how intuitif.

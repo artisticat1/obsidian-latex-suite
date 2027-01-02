@@ -5,8 +5,8 @@ import { isolateHistory } from "@codemirror/commands";
 import { type TabstopSpec, tabstopSpecsToTabstopGroups } from "./tabstop";
 import { addTabstops, getNextTabstopColor, tabstopsStateField } from "./codemirror/tabstops_state_field";
 import { getSnippetQueue, queueSnippet } from "./codemirror/snippet_queue_state_field";
-import { resetCursorBlink } from "src/utils/editor_utils";
-import type { SnippetChangeSpecApi } from "src/api";
+import { resetCursorBlink } from "../utils/editor_utils";
+import type { SnippetChangeSpecApi } from "../api";
 import { ArrayNode, BaseNode, type ResultInsert, SnippetStringNode } from "./luasnip_api/node";
 import { SnippetChangeSpec } from "./codemirror/snippet_change_spec";
 

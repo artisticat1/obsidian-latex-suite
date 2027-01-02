@@ -7,10 +7,10 @@ import {
 	ViewPlugin,
 	ViewUpdate,
 } from "@codemirror/view";
-import { type Bounds, MathMode } from "src/editor_context/context";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import { latex } from "src/parser/latex-terms";
-import { EquationText, iterateTreeCursor } from "src/utils/tokenizer";
+import { type Bounds, MathMode } from "../editor_context/context";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import { latex } from "../parser/latex-terms";
+import { EquationText, iterateTreeCursor } from "../utils/tokenizer";
 
 type DollarBounds =
 	| (Bounds & { kind: "pair", mode: MathMode })

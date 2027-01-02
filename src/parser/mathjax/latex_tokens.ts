@@ -1,7 +1,7 @@
 /* Hand-written tokenizer for LaTeX. */
 
 import { ExternalTokenizer, ContextTracker, InputStream, Stack } from "@lezer/lr"
-import { cmd_symbols, greek } from "src/editor_extensions/conceal_maps"
+import { cmd_symbols, greek } from "../../editor_extensions/conceal_maps"
 
 import {
   LiteralArgContent,

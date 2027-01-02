@@ -9,9 +9,9 @@ import { ChangeSet, EditorState, StateEffect, StateField, Transaction } from "@c
 import { EditorView, logException, ViewPlugin, ViewUpdate } from "@codemirror/view";
 import { Parser, Tree } from "@lezer/common";
 import { fullMathParser } from "./mathjax-parser";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
 import { parser } from "./mathjax/latex-parser";
-import { isLogLevelEnabled } from "src/settings/settings";
+import { isLogLevelEnabled } from "../settings/settings";
 
 export class Work {
 	// Milliseconds of work time to perform immediately for a state doc change

@@ -1,15 +1,15 @@
 import { EditorView } from "@codemirror/view";
 import { EditorState } from "@codemirror/state";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { queueSnippet } from "src/snippets/codemirror/snippet_queue_state_field";
-import { expandSnippets } from "src/snippets/snippet_management";
-import { type CMBound, Context, getContextPlugin } from "src/editor_context/context";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { queueSnippet } from "../snippets/codemirror/snippet_queue_state_field";
+import { expandSnippets } from "../snippets/snippet_management";
+import { type CMBound, Context, getContextPlugin } from "../editor_context/context";
 import { autoEnlargeBrackets } from "./auto_enlarge_brackets";
-import type { snippetDebugLevel } from "src/settings/settings";
-import { IncludedEnvironmentResult, Snippet, type SnippetType } from "src/snippets/snippets";
-import { showSnippetInfo } from "src/editor_extensions/obsidian_utils";
-import type { ResultInsert } from "src/snippets/luasnip_api/node";
-import { modifiedSyntaxTree } from "src/parser/language";
+import type { snippetDebugLevel } from "../settings/settings";
+import { IncludedEnvironmentResult, Snippet, type SnippetType } from "../snippets/snippets";
+import { showSnippetInfo } from "../editor_extensions/obsidian_utils";
+import type { ResultInsert } from "../snippets/luasnip_api/node";
+import { modifiedSyntaxTree } from "../parser/language";
 
 type SnippetInfo = {
 	snippets: Snippet<SnippetType>[];

@@ -1,7 +1,7 @@
 import { EditorView, Decoration } from "@codemirror/view";
 import { EditorSelection, StateEffect, StateField } from "@codemirror/state";
 import { TabstopGroup } from "../tabstop";
-import { cmDarkClass } from "src/editor_extensions/obsidian_utils";
+import { cmDarkClass } from "../../editor_extensions/obsidian_utils";
 import { undidStartSnippet } from "./history";
 
 export const removeAllTabstopsEffect = StateEffect.define();

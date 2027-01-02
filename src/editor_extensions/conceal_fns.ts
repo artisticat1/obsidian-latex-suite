@@ -4,10 +4,10 @@ import { EditorView } from "@codemirror/view";
 import type { ConcealSpec } from "./conceal";
 import { type ConcealMapping } from "./conceal_maps";
 import { type SyntaxNode, TreeCursor } from "@lezer/common";
-import { cumulativeSum, hasOwn } from "src/utils/editor_utils";
-import { EquationText, iterateTreeCursor } from "src/utils/tokenizer";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import { latex } from "src/parser/latex-terms";
+import { cumulativeSum, hasOwn } from "../utils/editor_utils";
+import { EquationText, iterateTreeCursor } from "../utils/tokenizer";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import { latex } from "../parser/latex-terms";
 
 
 

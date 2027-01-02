@@ -3,7 +3,7 @@ import { SnippetChangeSpec } from "./snippet_change_spec";
 import { getIndentUnit, indentString } from "@codemirror/language";
 import { countColumn, EditorState } from "@codemirror/state";
 import { applyReplacements, type Replacement, type ResultInsert } from "../luasnip_api/node";
-import { modifiedSyntaxTree } from "src/parser/language";
+import { modifiedSyntaxTree } from "../../parser/language";
 import type { SyntaxNode } from "@lezer/common";
 export const snippetQueuePlugin = ViewPlugin.fromClass(
 	class {

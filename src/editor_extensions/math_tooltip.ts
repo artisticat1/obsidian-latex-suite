@@ -1,14 +1,14 @@
 import { type Tooltip, showTooltip, EditorView, ViewUpdate, tooltips, type Rect, type PluginValue, ViewPlugin } from "@codemirror/view";
 import { StateField, EditorState, EditorSelection, StateEffect, Compartment, Prec } from "@codemirror/state";
 import { renderMath, finishRenderMath, editorLivePreviewField } from "obsidian";
-import { type Bounds, type CMBound, Context, getContextPlugin, MathMode } from "src/editor_context/context";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
+import { type Bounds, type CMBound, Context, getContextPlugin, MathMode } from "../editor_context/context";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
 import { syntaxTree } from "@codemirror/language";
 import type { SyntaxNode } from "@lezer/common";
 import { cmDarkClass, cmLightClass, createElement, getTargetElementFromMouseEvent, getTargetHTMLElementFromMouseEvent, isNodeHtmlElement } from "./obsidian_utils";
-import { isBoundMultiline } from "src/utils/editor_utils";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import type { LatexSuiteCMSettings } from "src/settings/settings";
+import { isBoundMultiline } from "../utils/editor_utils";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import type { LatexSuiteCMSettings } from "../settings/settings";
 
 type MathTooltip = {
 	equation: string,

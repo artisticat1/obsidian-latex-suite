@@ -1,12 +1,12 @@
 import { EditorView, ViewUpdate, Decoration, type DecorationSet, ViewPlugin } from "@codemirror/view";
 import { Prec, Range } from "@codemirror/state";
-import { isTempKeypressUpdate } from "src/snippets/snippet_management";
-import { EquationText, findIndexReverse, iterateTreeCursor } from "src/utils/tokenizer";
-import { walkPairedBrackets } from "src/utils/tokenizer";
+import { isTempKeypressUpdate } from "../snippets/snippet_management";
+import { EquationText, findIndexReverse, iterateTreeCursor } from "../utils/tokenizer";
+import { walkPairedBrackets } from "../utils/tokenizer";
 import { type SyntaxNode, TreeCursor } from "@lezer/common";
-import { type CMBound, getContextPlugin } from "src/editor_context/context";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import { latex } from "src/parser/latex-terms";
+import { type CMBound, getContextPlugin } from "../editor_context/context";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import { latex } from "../parser/latex-terms";
 import { cmDarkClass, cmLightClass } from "./obsidian_utils";
 
 const Ncolors = 3;

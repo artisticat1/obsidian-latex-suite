@@ -1,12 +1,12 @@
 import { EditorView } from "@codemirror/view";
 import { SelectionRange } from "@codemirror/state";
-import { findMatchingBracket, getOpenBracket } from "src/utils/editor_utils";
-import { queueSnippet } from "src/snippets/codemirror/snippet_queue_state_field";
-import { expandSnippets } from "src/snippets/snippet_management";
+import { findMatchingBracket, getOpenBracket } from "../utils/editor_utils";
+import { queueSnippet } from "../snippets/codemirror/snippet_queue_state_field";
+import { expandSnippets } from "../snippets/snippet_management";
 import { autoEnlargeBrackets } from "./auto_enlarge_brackets";
-import { Context, getContextPlugin } from "src/editor_context/context";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { ArrayNode, emptyInsertOptions, TabstopNode, TextNode } from "src/snippets/luasnip_api/node";
+import { Context, getContextPlugin } from "../editor_context/context";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { ArrayNode, emptyInsertOptions, TabstopNode, TextNode } from "../snippets/luasnip_api/node";
 
 
 export const runAutoFraction = (view: EditorView): boolean => {

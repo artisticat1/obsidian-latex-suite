@@ -1,10 +1,10 @@
 import { Editor, type EditorSelection } from "obsidian";
 import { EditorView } from "@codemirror/view";
 import { replaceRange, setCursor, setSelection } from "../utils/editor_utils";
-import LatexSuitePlugin from "src/main";
-import { getContextPlugin } from "src/editor_context/context";
-import type { CodeMirrorEditor } from "src/types/vim_types";
-import type { LatexSuitePluginSettings } from "src/settings/settings";
+import LatexSuitePlugin from "../main";
+import { getContextPlugin } from "../editor_context/context";
+import type { CodeMirrorEditor } from "../types/vim_types";
+import type { LatexSuitePluginSettings } from "../settings/settings";
 import { newlineMatrixShortcut} from "./matrix_shortcuts";
 import { insertNewlineAndIndent } from "@codemirror/commands";
 import { Transaction, Annotation, type TransactionSpec } from "@codemirror/state";

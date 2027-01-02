@@ -9,7 +9,7 @@ import {
 	findMatchingBracket,
 	getCloseBracket,
 	stackResolveNodeIterate,
-} from "src/utils/editor_utils";
+} from "../utils/editor_utils";
 import { Mode } from "./options";
 import type { Environment } from "../snippets/environment";
 import { getLatexSuiteConfig } from "../snippets/codemirror/config";
