@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
 	"outDir": "dist",
     "inlineSourceMap": true,
     "inlineSources": true,
@@ -14,7 +13,6 @@
 	"verbatimModuleSyntax": true,
 	"noEmit": true,
 	"skipLibCheck": true,
-	"ignoreDeprecations": "6.0",
 	"resolveJsonModule": true,
     "importHelpers": true,
     "isolatedModules": true,

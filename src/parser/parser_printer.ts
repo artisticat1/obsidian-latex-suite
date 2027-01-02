@@ -2,8 +2,8 @@ import { type PluginValue, ViewPlugin, ViewUpdate } from "@codemirror/view";
 import { NodeProp, type SyntaxNode } from "@lezer/common";
 import { modifiedSyntaxTree } from "./language";
 import { EditorState } from "@codemirror/state";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { isLogLevelEnabled } from "src/settings/settings";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { isLogLevelEnabled } from "../settings/settings";
 
 class SyntaxTreePrinter implements PluginValue {
 	mountedTreeInfo: string[] = [];

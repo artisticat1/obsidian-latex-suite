@@ -3,8 +3,8 @@
 import { ViewUpdate, Decoration, type DecorationSet, WidgetType, ViewPlugin, EditorView, type PluginValue } from "@codemirror/view";
 import { ChangeSet, EditorSelection, Range, RangeSet, RangeSetBuilder, RangeValue, StateEffect, Transaction } from "@codemirror/state";
 import { conceal, type ConcealCachedEquations, type MappingInfo } from "./conceal_fns";
-import { debounce, livePreviewState } from "src/editor_extensions/obsidian_utils";
-import { isTempKeypressUpdate } from "src/snippets/snippet_management";
+import { debounce, livePreviewState } from "./obsidian_utils";
+import { isTempKeypressUpdate } from "../snippets/snippet_management";
 import { createElement } from "./obsidian_utils";
 
 export type Replacement = {

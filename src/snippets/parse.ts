@@ -5,11 +5,11 @@ import { sortSnippets } from "./sort";
 import { EXCLUSIONS } from "./environment";
 import { api, type PluginSnippetApi } from "./luasnip_api";
 import { ArrayNode, BaseNode, SnippetStringNode, SnippetTabstopOnlyNode, VisualSnippetNode } from "./luasnip_api/node";
-import { type MacroArgs, MacroArgsPipeSchema } from "src/editor_context/default_text_areas";
-import { isMacOS } from "src/editor_extensions/obsidian_utils";
+import { type MacroArgs, MacroArgsPipeSchema } from "../editor_context/default_text_areas";
+import { isMacOS } from "../editor_extensions/obsidian_utils";
 import picomatch from "picomatch";
 import type { EditorState } from "@codemirror/state";
-import type { Context } from "src/editor_context/context";
+import type { Context } from "../editor_context/context";
 import type { EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 

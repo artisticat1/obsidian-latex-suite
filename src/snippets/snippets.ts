@@ -1,8 +1,8 @@
 import { Options } from "../editor_context/options";
 import { BaseNode, type ResultInsert, ArrayNode, SnippetTabstopOnlyNode, type Options as InsertOptions } from "./luasnip_api/node";
 import * as v from "valibot";
-import type { MacroArgs } from "src/editor_context/default_text_areas";
-import { type CMBound, Context, type StackOutput, isMacroArgumentCount } from "src/editor_context/context";
+import type { MacroArgs } from "../editor_context/default_text_areas";
+import { type CMBound, Context, type StackOutput, isMacroArgumentCount } from "../editor_context/context";
 import { EditorView } from "@codemirror/view";
 import type { ContextFunction } from "./parse";
 import type { SyntaxNode } from "@lezer/common";

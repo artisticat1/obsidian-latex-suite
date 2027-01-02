@@ -1,7 +1,7 @@
 import { EditorState, Facet, StateField } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { editorInfoField, Notice, Platform, TFile } from "obsidian";
-import { Snippet, type SnippetType } from "src/snippets/snippets";
+import { Snippet, type SnippetType } from "../snippets/snippets";
 
 // grouping obsidian apis that obsidian forces in the linter, such that they can be easily replaced.
 export function createElement(tagName: Parameters<Document["createElement"]>[0]) {

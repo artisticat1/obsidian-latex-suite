@@ -1,8 +1,8 @@
 import type { EditorView } from "codemirror";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import { Type } from "src/parser/mathjax-parser";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { replaceRange } from "src/utils/editor_utils";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import { Type } from "../parser/mathjax-parser";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { replaceRange } from "../utils/editor_utils";
 
 export function autoDelete$(view: EditorView) {
 	if (!getLatexSuiteConfig(view).autoDelete$) return false;

@@ -1,11 +1,11 @@
 import type { TransactionSpec } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import { intersection } from "src/utils/prototype_utils";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { getContextPlugin } from "src/editor_context/context";
-import { setCursor, getCharacterAtPos, isBoundMultiline } from "src/utils/editor_utils";
-import { EquationText, iterateTreeCursorReverse, type Token, tokenize } from "src/utils/tokenizer";
-import { latex } from "src/parser/latex-terms";
+import { intersection } from "../utils/prototype_utils";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { getContextPlugin } from "../editor_context/context";
+import { setCursor, getCharacterAtPos, isBoundMultiline } from "../utils/editor_utils";
+import { EquationText, iterateTreeCursorReverse, type Token, tokenize } from "../utils/tokenizer";
+import { latex } from "../parser/latex-terms";
 
 
 const LEFT_COMMANDS = new Set<string>([

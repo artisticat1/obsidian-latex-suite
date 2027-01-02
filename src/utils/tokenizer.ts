@@ -1,6 +1,6 @@
 import { Text } from "@codemirror/state";
 import type { SyntaxNode, TreeCursor } from "@lezer/common";
-import type { PairedBrackets } from "src/editor_extensions/highlight_brackets";
+import type { PairedBrackets } from "../editor_extensions/highlight_brackets";
 
 export interface Token {
 	readonly start: number;

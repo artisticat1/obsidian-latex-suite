@@ -2,8 +2,8 @@ import LatexSuitePlugin from "../main";
 import { Vault, TFile, TFolder, TAbstractFile, Notice, debounce, Platform } from "obsidian";
 import { Snippet } from "../snippets/snippets";
 import { parseSnippets, parseSnippetVariables, type SnippetVariables } from "../snippets/parse";
-import { sortSnippets } from "src/snippets/sort";
-import type { PluginSnippetApi } from "src/snippets/luasnip_api";
+import { sortSnippets } from "../snippets/sort";
+import type { PluginSnippetApi } from "../snippets/luasnip_api";
 import { settings_translation as t } from "../i18n/i18n";
 
 type FSWatcher = ReturnType<typeof import("fs").watch>

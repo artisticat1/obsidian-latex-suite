@@ -1,15 +1,15 @@
 import { EditorView } from "@codemirror/view";
-import { queueSnippet } from "src/snippets/codemirror/snippet_queue_state_field";
-import { expandSnippets } from "src/snippets/snippet_management";
-import { getLatexSuiteConfig } from "src/snippets/codemirror/config";
-import { isContains } from "src/utils/type_utils";
-import { emptyInsertOptions, TextNode } from "src/snippets/luasnip_api/node";
-import { pairBrackets, traverseTree } from "src/editor_extensions/highlight_brackets";
-import { EquationText } from "src/utils/tokenizer";
-import { walkPairedBrackets } from "src/utils/tokenizer";
+import { queueSnippet } from "../snippets/codemirror/snippet_queue_state_field";
+import { expandSnippets } from "../snippets/snippet_management";
+import { getLatexSuiteConfig } from "../snippets/codemirror/config";
+import { isContains } from "../utils/type_utils";
+import { emptyInsertOptions, TextNode } from "../snippets/luasnip_api/node";
+import { pairBrackets, traverseTree } from "../editor_extensions/highlight_brackets";
+import { EquationText } from "../utils/tokenizer";
+import { walkPairedBrackets } from "../utils/tokenizer";
 import type { SyntaxNode } from "@lezer/common";
-import { getMathBoundsPlugin } from "src/editor_context/mathbounds";
-import { latex } from "src/parser/latex-terms";
+import { getMathBoundsPlugin } from "../editor_context/mathbounds";
+import { latex } from "../parser/latex-terms";
 
 
 const sizeControls = [

@@ -1,6 +1,6 @@
 import { ChangeDesc, EditorSelection, SelectionRange } from "@codemirror/state";
 import { Decoration, type DecorationSet, WidgetType } from "@codemirror/view";
-import { createElement } from "src/editor_extensions/obsidian_utils";
+import { createElement } from "../editor_extensions/obsidian_utils";
 import { FIELD_MARKER_CLASS } from "./codemirror/tabstops_state_field";
 
 const LATEX_SUITE_TABSTOP_DECO_CLASS = "latex-suite-snippet-placeholder";

@@ -1,4 +1,4 @@
-import type { IncludedPathsFunction } from "src/snippets/parse";
+import type { IncludedPathsFunction } from "../snippets/parse";
 
 export class Options {
 	mode: Mode;

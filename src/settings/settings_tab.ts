@@ -1,15 +1,15 @@
 import { EditorView } from "@codemirror/view";
 import { App, Component, Notice, Platform, PluginSettingTab, Setting, type SettingDefinitionItem, debounce, requireApiVersion, setIcon } from "obsidian";
-import { parseSnippetVariables, parseSnippets } from "src/snippets/parse";
+import { parseSnippetVariables, parseSnippets } from "../snippets/parse";
 import LatexSuitePlugin from "../main";
 import { DEFAULT_SETTINGS, validateTextMacros, type LatexSuitePluginSettings } from "./settings";
 import { FileSuggest } from "./ui/file_suggest";
-import { getVimSelectModeCommand, type vimCommand, getVimVisualModeCommand, getVimEditorCommands, getVimRunMatrixEnterCommand } from "src/features/editor_commands";
+import { getVimSelectModeCommand, type vimCommand, getVimVisualModeCommand, getVimEditorCommands, getVimRunMatrixEnterCommand } from "../features/editor_commands";
 import { createSnippetsEditor, LatexSuiteSettingsTab2, renderHtml } from "./settings_tab2";
 import { settings_translation as t } from "../i18n/i18n"
-import { MappingSchema } from "src/editor_extensions/conceal_maps";
+import { MappingSchema } from "../editor_extensions/conceal_maps";
 import * as v from "valibot";
-import { hasOwn } from "src/utils/editor_utils";
+import { hasOwn } from "../utils/editor_utils";
 
 
 export class LatexSuiteSettingTab extends PluginSettingTab {
