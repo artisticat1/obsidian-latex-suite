@@ -10,6 +10,7 @@ async function ensureSettings() {
 			plugin.settings.mathPreviewEnabled = true;
 			plugin.settings.mathPreviewPositionIsAbove = false;
 			plugin.settings.mathPreviewLivePreviewDisplay = true;
+			plugin.settings.mathElementsClickable = true;
 			await plugin.saveSettings();
 		}
 	})
@@ -303,4 +304,42 @@ const markdown = `
 		expect(result).toEqual([1, true]);
 	})	
 	
+	it.for(
+		[
+			{equation: "$$c+a%>+b$$", selector: () => activeDocument.querySelector("[data-latex=a]")},
+			{equation: "$$\n\\begin{aligned}\na%>&=b+c\n\\end{aligned}$$", selector: () => activeDocument.querySelector("[data-latex=a]")},
+			{equation: "$$\n\\begin{bmatrix}\na&b&c\n\\begin{bmatrix}\na&b%>&c\n\\end{bmatrix}\\end{bmatrix}\n$$", selector: () => activeDocument.querySelectorAll("[data-latex=b]").item(1)},
+		])("should click correctly for $equation", async ({equation, selector}) => {
+		const pos = equation.indexOf("%>")
+		if (equation.lastIndexOf("%>") !== pos) {
+				throw Error("too many cursors found in test string")
+		}
+		equation = equation.replace("%>", "");
+		const result = await evalInObsidian({
+			input: {equation, selector, pos},
+			callback: async ({lib: { view, clickMouse, waitUntil }, equation, selector, pos}) => {
+				view.setDoc(equation, pos);
+				await nextFrame()
+				await nextFrame()
+				await waitUntil({
+					predicate: () => !!selector()
+				})
+				const res = selector()
+				if (!res) throw Error("element not found");
+				const rect = res.getBoundingClientRect();
+				const x = rect.left;
+				const y = rect.top;
+				clickMouse({
+					x,
+					y,
+					button: "left",
+				})
+				await nextFrame()
+				await nextFrame()
+				await nextFrame()
+				return view.state.selection.main.head;
+			}
+		})
+		expect(result).toBe(pos)
+	})
 })
