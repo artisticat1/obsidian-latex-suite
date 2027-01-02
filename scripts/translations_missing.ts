@@ -4,17 +4,24 @@ import path from "path";
 
 const i18nFolder = "src/i18n/locales";
 const enFolder = path.join(i18nFolder, "en");
+const languageArgument = process.argv[2];
 
 async function main() {
 	const promises: Promise<void>[] = []
+	let locales = await readdir(i18nFolder, {withFileTypes: true})
+						.then(res => res.filter(dir => dir.isDirectory() && dir.name !== "en"))
+	if (typeof languageArgument === "string" && locales.map(l => l.name).includes(languageArgument)) {
+		locales = locales.filter((l) => l.name === languageArgument);
+	} else if (typeof languageArgument === "string") {
+		const localeNames = locales.map(l => `"${l.name}"`).join("\n")
+		throw Error(`Language "${languageArgument}" not found out of languages: \n${localeNames}`);
+	}
 	for (const file of globSync(`${enFolder}/*.json`)) {
 		console.log(`Checking ${file}...`);
 		const filename = path.basename(file);
 		const enFile = readFileSync(path.join(enFolder, filename), "utf-8");
 		const enJson = JSON.parse(enFile);
-		for (const locale of await readdir(i18nFolder, {withFileTypes: true})) {
-			if (!locale.isDirectory()) continue;
-			if (locale.name === "en") continue;
+		for (const locale of locales) {
 			const localeFilePath = path.join(i18nFolder, locale.name, filename);
 
 			promises.push(
